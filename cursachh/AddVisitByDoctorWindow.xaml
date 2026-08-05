@@ -1,0 +1,66 @@
+﻿<Window x:Class="cursachh.AddVisitByDoctorWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:ui="http://schemas.lepo.co/wpfui/2022/xaml"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        mc:Ignorable="d"
+        Icon="/Pictures/icon.png"
+        Title="Новая запись" Height="540" Width="440"
+        WindowStartupLocation="CenterOwner" Background="White">
+    <Grid Margin="24">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+
+        <ui:TextBlock Grid.Row="0" Text="Новая запись на приём" FontSize="18"
+                      FontWeight="Bold" Margin="0,0,0,20"/>
+
+        <!-- Пациент -->
+        <StackPanel Grid.Row="1" Margin="0,0,0,12">
+            <ui:TextBlock Text="Пациент" FontSize="13" FontWeight="SemiBold" Margin="0,0,0,6"/>
+            <ComboBox x:Name="cmbPatient" FontSize="13"
+                      DisplayMemberPath="name_"
+                      SelectedValuePath="id"/>
+        </StackPanel>
+
+        <!-- Дата -->
+        <StackPanel Grid.Row="2" Margin="0,0,0,12">
+            <ui:TextBlock Text="Дата приёма" FontSize="13" FontWeight="SemiBold" Margin="0,0,0,6"/>
+            <DatePicker x:Name="dpDate" FontSize="13"/>
+        </StackPanel>
+
+        <!-- Время -->
+        <StackPanel Grid.Row="3" Margin="0,0,0,12">
+            <ui:TextBlock Text="Время (HH:mm)" FontSize="13" FontWeight="SemiBold" Margin="0,0,0,6"/>
+            <ui:TextBox x:Name="txtTime" PlaceholderText="Например: 10:00" FontSize="13" MaxLength="5"/>
+        </StackPanel>
+
+        <!-- Заметки -->
+        <StackPanel Grid.Row="4" Margin="0,0,0,4">
+            <ui:TextBlock Text="Заметки" FontSize="13" FontWeight="SemiBold" Margin="0,0,0,6"/>
+            <ui:TextBox x:Name="txtNotes" PlaceholderText="Необязательно..."
+                        FontSize="13" Height="60" TextWrapping="Wrap" AcceptsReturn="True"/>
+        </StackPanel>
+
+        <!-- Предупреждение: ждёт подтверждения -->
+        <Border Grid.Row="5" Background="#FFF3E0" CornerRadius="6" Padding="10,6" Margin="0,8,0,0" VerticalAlignment="Bottom">
+            <ui:TextBlock Text="⚠ Запись создана врачом — регистратор должен подтвердить."
+                          FontSize="11" Foreground="#E65100" TextWrapping="Wrap"/>
+        </Border>
+
+        <!-- Кнопки -->
+        <StackPanel Grid.Row="6" Orientation="Horizontal" HorizontalAlignment="Right" Margin="0,16,0,0">
+            <ui:Button Content="Отмена" Appearance="Secondary" Width="100"
+                       Margin="0,0,8,0" Click="Cancel_Click"/>
+            <ui:Button Content="Сохранить" Width="120" Click="Save_Click"
+                       Background="#FF3399FF" Foreground="White"/>
+        </StackPanel>
+    </Grid>
+</Window>

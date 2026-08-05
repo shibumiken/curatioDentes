@@ -1,0 +1,64 @@
+﻿<Window
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:local="clr-namespace:cursachh"
+        xmlns:ui="http://schemas.lepo.co/wpfui/2022/xaml" x:Class="cursachh.MainUser"
+        mc:Ignorable="d"
+        Icon="/Pictures/icon.png"
+        Title="Главная - пользователь" Height="600" Width="1000">
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="52"/>
+            <RowDefinition/>
+            <RowDefinition Height="0*"/>
+        </Grid.RowDefinitions>
+        <ui:NavigationView x:Name="NavView"
+                           PaneDisplayMode="LeftFluent"
+                           xmlns:pages="clr-namespace:cursachh.Pages"
+                           xmlns:ui="http://schemas.lepo.co/wpfui/2022/xaml"
+                           Grid.Row="1"
+                           >
+
+            <ui:NavigationView.MenuItems>
+                <ui:NavigationViewItem Content="Мед. карта"
+                                       Margin="0,16"
+                                       Icon="{ui:SymbolIcon PreviewLink16}"
+                                       TargetPageType="{x:Type pages:UserHomePage}" FontSize="10"/>
+
+                <ui:NavigationViewItem Content="Календарь"
+                                       Icon="{ui:SymbolIcon CalendarClock16}"
+                                       TargetPageType="{x:Type pages:PatientSchedulePage}" FontSize="10"/>
+            </ui:NavigationView.MenuItems> 
+
+            <ui:NavigationView.FooterMenuItems>
+                <ui:NavigationViewItem Content="Выход" FontSize="10" Icon="{ui:SymbolIcon ArrowExit20}" Click="Exit_Click"/>
+            </ui:NavigationView.FooterMenuItems>
+
+        </ui:NavigationView>
+
+        <StackPanel Orientation="Horizontal" 
+                    Margin="0,4,40,0" 
+                    Height="44" 
+                    VerticalAlignment="Top" 
+                    HorizontalAlignment="Right"
+                    Grid.Row="0">
+            <ui:SymbolIcon Symbol="Person24"
+                           FontSize="24"
+                           Foreground="{DynamicResource {x:Static SystemColors.GrayTextBrushKey}}"
+                           VerticalAlignment="Center"
+                           Margin="8,0,16,0" />
+            <ui:TextBlock x:Name="nameUser" 
+                          FontSize="14" 
+                          TextWrapping="Wrap" 
+                          TextAlignment="Right" 
+                          VerticalAlignment="Center"
+                          HorizontalAlignment="Right">
+                <ui:TextBlock.Foreground>
+                    <SolidColorBrush Color="{DynamicResource {x:Static SystemColors.WindowFrameColorKey}}"/>
+                </ui:TextBlock.Foreground>
+            </ui:TextBlock>
+        </StackPanel>
+    </Grid>
+</Window>

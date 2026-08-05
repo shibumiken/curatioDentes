@@ -1,0 +1,185 @@
+﻿<Page x:Class="cursachh.Pages.SalaryPage"
+      xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+      xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+      xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
+      xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
+      xmlns:local="clr-namespace:cursachh.Pages"
+      xmlns:ui="http://schemas.lepo.co/wpfui/2022/xaml"
+      mc:Ignorable="d" 
+      d:DesignHeight="700" d:DesignWidth="1000"
+      Title="Начисление заработной платы" Background="#FFEDEDED">
+
+    <Grid Margin="16">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+        </Grid.RowDefinitions>
+
+        <Border Grid.Row="0" Background="White" CornerRadius="8" Padding="12" Margin="0,0,0,12">
+            <Grid>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="Auto"/>
+                </Grid.ColumnDefinitions>
+
+                <StackPanel Orientation="Horizontal">
+                    <ui:SymbolIcon Symbol="PeopleMoney24" FontSize="22" Margin="0,0,10,0" VerticalAlignment="Center"/>
+                    <ui:TextBlock Text="Расчетная ведомость начислений заработных плат (30%)" FontSize="18" FontWeight="SemiBold" VerticalAlignment="Center"/>
+                </StackPanel>
+
+                <StackPanel Grid.Column="1" Orientation="Horizontal">
+                    <ComboBox x:Name="cbYear" Width="100" SelectionChanged="Filter_Changed"/>
+                </StackPanel>
+            </Grid>
+        </Border>
+
+        <UniformGrid Grid.Row="1" Columns="2" Margin="0,0,0,12">
+            <Border Background="White" CornerRadius="6" Padding="10,6" Margin="0,0,6,0">
+                <StackPanel Orientation="Horizontal">
+                    <ui:SymbolIcon Symbol="Money24" Foreground="#4CAF50" Margin="0,0,8,0" VerticalAlignment="Center"/>
+                    <StackPanel>
+                        <ui:TextBlock Text="Общий ФОТ (за год)" Foreground="Gray" FontSize="11"/>
+                        <ui:TextBlock x:Name="txtTotalPayroll" Text="0 руб." FontSize="16" FontWeight="Bold" Foreground="#4CAF50"/>
+                    </StackPanel>
+                </StackPanel>
+            </Border>
+
+            <Border Background="White" CornerRadius="6" Padding="10,6" Margin="6,0,0,0">
+                <StackPanel Orientation="Horizontal">
+                    <ui:SymbolIcon Symbol="People24" Foreground="#673AB7" Margin="0,0,8,0" VerticalAlignment="Center"/>
+                    <StackPanel>
+                        <ui:TextBlock Text="Активных врачей" Foreground="Gray" FontSize="11"/>
+                        <ui:TextBlock x:Name="txtDoctorsCount" Text="0" FontSize="16" FontWeight="Bold" Foreground="#673AB7"/>
+                    </StackPanel>
+                </StackPanel>
+            </Border>
+        </UniformGrid>
+
+        <Grid Grid.Row="2">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="1.1*"/>
+                <ColumnDefinition Width="0.9*"/>
+            </Grid.ColumnDefinitions>
+
+            <Border Background="White" CornerRadius="8" Padding="16" Margin="0,0,6,0">
+                <Grid>
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="*"/>
+                        <RowDefinition Height="Auto"/>
+                    </Grid.RowDefinitions>
+
+                    <ui:TextBlock Text="Список сотрудников и годовой доход" FontSize="14" FontWeight="SemiBold" Margin="0,0,0,8"/>
+
+                    <DataGrid x:Name="dgSalary" Grid.Row="1"
+                              AutoGenerateColumns="False" 
+                              IsReadOnly="True" 
+                              Background="Transparent" 
+                              BorderThickness="0"
+                              RowBackground="White"
+                              AlternatingRowBackground="#F9F9F9"
+                              SelectionChanged="dgSalary_SelectionChanged">
+                        <DataGrid.Columns>
+                            <DataGridTextColumn Header="Сотрудник (Врач)" Binding="{Binding DoctorName}" Width="*"/>
+                            <DataGridTextColumn Header="Специализация" Binding="{Binding Speciality}" Width="120"/>
+                            <DataGridTextColumn Header="Начислено ЗП" Binding="{Binding DoctorSalary, StringFormat={}{0:N0} руб.}" Width="110">
+                                <DataGridTextColumn.ElementStyle>
+                                    <Style TargetType="TextBlock">
+                                        <Setter Property="FontWeight" Value="SemiBold"/>
+                                        <Setter Property="Foreground" Value="#4CAF50"/>
+                                        <Setter Property="HorizontalAlignment" Value="Right"/>
+                                    </Style>
+                                </DataGridTextColumn.ElementStyle>
+                            </DataGridTextColumn>
+                        </DataGrid.Columns>
+                    </DataGrid>
+
+                    <Grid Grid.Row="2" Margin="0,12,0,0">
+                        <Button x:Name="btnPrintPayroll" Content="Печать ведомости (Т-51)" HorizontalAlignment="Left" Click="btnPrintPayroll_Click"/>
+                    </Grid>
+                </Grid>
+            </Border>
+
+            <Border Grid.Column="1" Background="White" CornerRadius="8" Padding="16" Margin="6,0,0,0">
+                <Grid>
+                    <TextBlock x:Name="txtPlaceholder" Text="Выберите врача из списка слева для просмотра графиков и квартальной статистики" 
+                               HorizontalAlignment="Center" VerticalAlignment="Center" TextAlignment="Center" Foreground="Gray" TextWrapping="Wrap" Margin="24"/>
+
+                    <Grid x:Name="gridDetails" Visibility="Collapsed">
+                        <Grid.RowDefinitions>
+                            <RowDefinition Height="Auto"/>
+                            <RowDefinition Height="Auto"/>
+                            <RowDefinition Height="*"/>
+                            <RowDefinition Height="Auto"/>
+                        </Grid.RowDefinitions>
+
+                        <Border BorderBrush="#F5F5F5" BorderThickness="0,0,0,1" Padding="0,0,0,12" Margin="0,0,0,12">
+                            <StackPanel>
+                                <ui:TextBlock x:Name="txtDetName" Text="—" FontSize="16" FontWeight="Bold"/>
+                                <ui:TextBlock x:Name="txtDetSpec" Text="—" FontSize="12" Foreground="Gray" Margin="0,2,0,0"/>
+                            </StackPanel>
+                        </Border>
+
+                        <UniformGrid Grid.Row="1" Columns="2" Margin="0,0,0,16">
+                            <StackPanel>
+                                <ui:TextBlock Text="Всего приемов за год:" FontSize="11" Foreground="Gray"/>
+                                <ui:TextBlock x:Name="txtDetVisits" Text="0" FontSize="16" FontWeight="SemiBold"/>
+                            </StackPanel>
+                            <StackPanel>
+                                <ui:TextBlock Text="Средняя ЗП в месяц:" FontSize="11" Foreground="Gray"/>
+                                <ui:TextBlock x:Name="txtDetAvgSalary" Text="0 руб." FontSize="16" FontWeight="SemiBold" Foreground="#4CAF50"/>
+                            </StackPanel>
+                        </UniformGrid>
+
+                        <Grid Grid.Row="2" Margin="0,10,0,0">
+                            <Grid.RowDefinitions>
+                                <RowDefinition Height="Auto"/>
+                                <RowDefinition Height="*"/>
+                                <RowDefinition Height="Auto"/>
+                            </Grid.RowDefinitions>
+
+                            <ui:TextBlock Text="Динамика принесенной выручки по кварталам" FontSize="13" FontWeight="SemiBold" Foreground="#333333" Margin="0,0,0,12"/>
+
+                            <UniformGrid Grid.Row="1" Columns="4" VerticalAlignment="Bottom" Height="140">
+                                <Grid VerticalAlignment="Bottom">
+                                    <StackPanel VerticalAlignment="Bottom">
+                                        <TextBlock x:Name="txtQ1Val" Text="0" HorizontalAlignment="Center" FontSize="10" Margin="0,0,0,4" FontWeight="Medium"/>
+                                        <Rectangle x:Name="rectQ1" Fill="#2196F3" Width="34" Height="0" RadiusX="4" RadiusY="4" HorizontalAlignment="Center"/>
+                                    </StackPanel>
+                                </Grid>
+                                <Grid VerticalAlignment="Bottom">
+                                    <StackPanel VerticalAlignment="Bottom">
+                                        <TextBlock x:Name="txtQ2Val" Text="0" HorizontalAlignment="Center" FontSize="10" Margin="0,0,0,4" FontWeight="Medium"/>
+                                        <Rectangle x:Name="rectQ2" Fill="#4CAF50" Width="34" Height="0" RadiusX="4" RadiusY="4" HorizontalAlignment="Center"/>
+                                    </StackPanel>
+                                </Grid>
+                                <Grid VerticalAlignment="Bottom">
+                                    <StackPanel VerticalAlignment="Bottom">
+                                        <TextBlock x:Name="txtQ3Val" Text="0" HorizontalAlignment="Center" FontSize="10" Margin="0,0,0,4" FontWeight="Medium"/>
+                                        <Rectangle x:Name="rectQ3" Fill="#FFC107" Width="34" Height="0" RadiusX="4" RadiusY="4" HorizontalAlignment="Center"/>
+                                    </StackPanel>
+                                </Grid>
+                                <Grid VerticalAlignment="Bottom">
+                                    <StackPanel VerticalAlignment="Bottom">
+                                        <TextBlock x:Name="txtQ4Val" Text="0" HorizontalAlignment="Center" FontSize="10" Margin="0,0,0,4" FontWeight="Medium"/>
+                                        <Rectangle x:Name="rectQ4" Fill="#E91E63" Width="34" Height="0" RadiusX="4" RadiusY="4" HorizontalAlignment="Center"/>
+                                    </StackPanel>
+                                </Grid>
+                            </UniformGrid>
+
+                            <UniformGrid Grid.Row="2" Columns="4" Margin="0,6,0,0">
+                                <TextBlock Text="I кв." HorizontalAlignment="Center" FontSize="11" Foreground="Gray"/>
+                                <TextBlock Text="II кв." HorizontalAlignment="Center" FontSize="11" Foreground="Gray"/>
+                                <TextBlock Text="III кв." HorizontalAlignment="Center" FontSize="11" Foreground="Gray"/>
+                                <TextBlock Text="IV кв." HorizontalAlignment="Center" FontSize="11" Foreground="Gray"/>
+                            </UniformGrid>
+                        </Grid>
+
+                        <Button x:Name="btnPrintSlip" Grid.Row="3" Content="Выгрузить расчетный листок" HorizontalAlignment="Stretch" Margin="0,16,0,0" Click="btnPrintSlip_Click"/>
+                    </Grid>
+                </Grid>
+            </Border>
+        </Grid>
+    </Grid>
+</Page>

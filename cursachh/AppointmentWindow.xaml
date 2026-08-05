@@ -1,0 +1,213 @@
+﻿<Window x:Class="cursachh.AppointmentWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:ui="http://schemas.lepo.co/wpfui/2022/xaml"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        mc:Ignorable="d"
+        Icon="/Pictures/icon.png"
+        Title="Приём пациента" Height="700" Width="1000"
+        WindowStartupLocation="CenterOwner" Background="#FFEDEDED">
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+
+        <!-- Шапка -->
+        <Border Grid.Row="0" Background="White" Padding="20,12">
+            <StackPanel Orientation="Horizontal">
+                <ui:SymbolIcon Symbol="Person24" FontSize="20" VerticalAlignment="Center" Margin="0,0,10,0"/>
+                <StackPanel>
+                    <ui:TextBlock x:Name="txtPatientHeader" FontSize="18" FontWeight="Bold"/>
+                    <ui:TextBlock x:Name="txtVisitHeader" FontSize="12" Foreground="Gray"/>
+                </StackPanel>
+            </StackPanel>
+        </Border>
+
+        <!-- Вкладки -->
+        <TabControl Grid.Row="1" x:Name="tabControl" Margin="16">
+
+            <!-- Вкладка 1: Зубная формула -->
+            <TabItem Header="🦷  Зубная формула">
+                <ScrollViewer VerticalScrollBarVisibility="Auto">
+                    <StackPanel Margin="16">
+                        <ui:TextBlock Text="Верхняя челюсть" FontWeight="Bold" Margin="0,0,0,8"/>
+                        <UniformGrid x:Name="gridSchemaUp"  IsEnabled="True" Columns="16" Rows="1" HorizontalAlignment="Center" Margin="0,4,0,16">
+                            <ui:Button x:Name="btn18" Content="18" Tag="18"/>
+                            <ui:Button x:Name="btn17" Content="17" Tag="17"/>
+                            <ui:Button x:Name="btn16" Content="16" Tag="16"/>
+                            <ui:Button x:Name="btn15" Content="15" Tag="15"/>
+                            <ui:Button x:Name="btn14" Content="14" Tag="14"/>
+                            <ui:Button x:Name="btn13" Content="13" Tag="13"/>
+                            <ui:Button x:Name="btn12" Content="12" Tag="12"/>
+                            <ui:Button x:Name="btn11" Content="11" Tag="11" Margin="0,0,8,0"/>
+                            <ui:Button x:Name="btn21" Content="21" Tag="21" Margin="8,0,0,0"/>
+                            <ui:Button x:Name="btn22" Content="22" Tag="22"/>
+                            <ui:Button x:Name="btn23" Content="23" Tag="23"/>
+                            <ui:Button x:Name="btn24" Content="24" Tag="24"/>
+                            <ui:Button x:Name="btn25" Content="25" Tag="25"/>
+                            <ui:Button x:Name="btn26" Content="26" Tag="26"/>
+                            <ui:Button x:Name="btn27" Content="27" Tag="27"/>
+                            <ui:Button x:Name="btn28" Content="28" Tag="28"/>
+                        </UniformGrid>
+
+                        <ui:TextBlock Text="Нижняя челюсть" FontWeight="Bold" Margin="0,0,0,8"/>
+                        <UniformGrid x:Name="gridSchemaDown"  IsEnabled="True" Columns="16" Rows="1" HorizontalAlignment="Center" Margin="0,4,0,16">
+                            <ui:Button x:Name="btn48" Content="48" Tag="48"/>
+                            <ui:Button x:Name="btn47" Content="47" Tag="47"/>
+                            <ui:Button x:Name="btn46" Content="46" Tag="46"/>
+                            <ui:Button x:Name="btn45" Content="45" Tag="45"/>
+                            <ui:Button x:Name="btn44" Content="44" Tag="44"/>
+                            <ui:Button x:Name="btn43" Content="43" Tag="43"/>
+                            <ui:Button x:Name="btn42" Content="42" Tag="42"/>
+                            <ui:Button x:Name="btn41" Content="41" Tag="41" Margin="0,0,8,0"/>
+                            <ui:Button x:Name="btn31" Content="31" Tag="31" Margin="8,0,0,0"/>
+                            <ui:Button x:Name="btn32" Content="32" Tag="32"/>
+                            <ui:Button x:Name="btn33" Content="33" Tag="33"/>
+                            <ui:Button x:Name="btn34" Content="34" Tag="34"/>
+                            <ui:Button x:Name="btn35" Content="35" Tag="35"/>
+                            <ui:Button x:Name="btn36" Content="36" Tag="36"/>
+                            <ui:Button x:Name="btn37" Content="37" Tag="37"/>
+                            <ui:Button x:Name="btn38" Content="38" Tag="38"/>
+                        </UniformGrid>
+
+                        <!-- Легенда -->
+                        <WrapPanel Margin="0,8,0,0">
+                            <Border Width="14" Height="14" Background="LightGreen" CornerRadius="3" Margin="0,0,4,0"/>
+                            <ui:TextBlock Text="Здоровый" Margin="0,0,12,0" FontSize="11"/>
+                            <Border Width="14" Height="14" Background="Orange" CornerRadius="3" Margin="0,0,4,0"/>
+                            <ui:TextBlock Text="Требуется лечение" Margin="0,0,12,0" FontSize="11"/>
+                            <Border Width="14" Height="14" Background="Yellow" CornerRadius="3" Margin="0,0,4,0"/>
+                            <ui:TextBlock Text="В процессе" Margin="0,0,12,0" FontSize="11"/>
+                            <Border Width="14" Height="14" Background="CornflowerBlue" CornerRadius="3" Margin="0,0,4,0"/>
+                            <ui:TextBlock Text="Коронка" Margin="0,0,12,0" FontSize="11"/>
+                            <Border Width="14" Height="14" Background="LightGray" CornerRadius="3" Margin="0,0,4,0"/>
+                            <ui:TextBlock Text="Завершено" Margin="0,0,12,0" FontSize="11"/>
+                            <Border Width="14" Height="14" Background="IndianRed" CornerRadius="3" Margin="0,0,4,0"/>
+                            <ui:TextBlock Text="Удалён" FontSize="11"/>
+                        </WrapPanel>
+                    </StackPanel>
+                </ScrollViewer>
+            </TabItem>
+
+            <!-- Вкладка 2: План лечения -->
+            <TabItem Header="📋  План лечения">
+                <Grid Margin="16">
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="*"/>
+                        <RowDefinition Height="Auto"/>
+                    </Grid.RowDefinitions>
+
+                    <!-- Кнопки управления -->
+                    <WrapPanel Grid.Row="0" Margin="0,0,0,12" Orientation="Horizontal">
+                        <ui:Button x:Name="btnAddService"
+                       Content="+ Добавить услугу"
+                       Click="AddService_Click"
+                       Margin="0,0,8,0"/>
+                        <ui:Button x:Name="btnDeleteService"
+                       Content="Удалить выбранное"
+                       Appearance="Secondary"
+                       Click="RemoveService_Click"
+                       Margin="0,0,8,0"/>
+                        <ui:Button x:Name="btnSavePlan"
+                       Content="💾 Сохранить план"
+                       Appearance="Primary"
+                       Click="SavePlan_Click"
+                       Margin="0,0,8,0"/>
+                        <ui:Button x:Name="btnClearPlan"
+                       Content="🗑 Очистить план"
+                       Appearance="Danger"
+                       Click="ClearPlan_Click"/>
+                    </WrapPanel>
+
+                    <!-- Таблица плана -->
+                    <DataGrid Grid.Row="1" x:Name="dgPlan"
+                  AutoGenerateColumns="False"
+                  IsReadOnly="False"
+                  CanUserAddRows="False">
+                        <DataGrid.Columns>
+                            <DataGridTemplateColumn Header="✓ Выполнено" Width="90">
+                                <DataGridTemplateColumn.CellTemplate>
+                                    <DataTemplate>
+                                        <CheckBox IsChecked="{Binding DoToday, UpdateSourceTrigger=PropertyChanged}"
+                                      HorizontalAlignment="Center"/>
+                                    </DataTemplate>
+                                </DataGridTemplateColumn.CellTemplate>
+                            </DataGridTemplateColumn>
+                            <DataGridTextColumn Header="Услуга"
+                                    Binding="{Binding ServiceName}"
+                                    Width="*" IsReadOnly="True"/>
+                            <DataGridTextColumn Header="Зуб"
+                                    Binding="{Binding ToothNumber}"
+                                    Width="80"/>
+                            <DataGridTextColumn Header="Цена"
+                                    Binding="{Binding Price, StringFormat='{}{0:N0} руб.'}"
+                                    Width="110" IsReadOnly="True"/>
+                            <DataGridTextColumn Header="Заметки"
+                                    Binding="{Binding Notes}"
+                                    Width="200"/>
+                        </DataGrid.Columns>
+                    </DataGrid>
+
+                    <!-- Итого -->
+                    <Border Grid.Row="2" Background="White" CornerRadius="8"
+                Padding="12,8" Margin="0,12,0,0">
+                        <StackPanel Orientation="Horizontal" HorizontalAlignment="Right">
+                            <ui:TextBlock Text="Итого сегодня: "
+                              FontSize="14" VerticalAlignment="Center"/>
+                            <ui:TextBlock x:Name="txtTotal"
+                              FontSize="16" FontWeight="Bold"
+                              VerticalAlignment="Center"
+                              Foreground="#2196F3"/>
+                        </StackPanel>
+                    </Border>
+                </Grid>
+            </TabItem>
+
+            <!-- Вкладка 3: Протокол -->
+            <TabItem Header="📄  Протокол приёма">
+                <Grid Margin="16">
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="*"/>
+                    </Grid.RowDefinitions>
+
+                    <ui:TextBlock Grid.Row="0" Text="Детали / заметки приёма"
+                                  FontWeight="SemiBold" Margin="0,0,0,4"/>
+                    <ui:TextBox Grid.Row="1" x:Name="txtVisitNotes"
+                                TextWrapping="Wrap" AcceptsReturn="True" Height="80"
+                                Margin="0,0,0,12"
+                                PlaceholderText="Заметки к этому приёму..."/>
+
+                    <ui:Button Grid.Row="2" Content="⚡ Сгенерировать протокол"
+                               Width="220" HorizontalAlignment="Left"
+                               Margin="0,0,0,12" Click="GenerateProtocol_Click"/>
+
+                    <ui:TextBox Grid.Row="3" x:Name="txtProtocol"
+                                TextWrapping="Wrap" AcceptsReturn="True"
+                                VerticalScrollBarVisibility="Auto"
+                                PlaceholderText="Нажмите 'Сгенерировать протокол' или введите текст вручную..."/>
+                </Grid>
+            </TabItem>
+        </TabControl>
+
+        <!-- Нижняя панель -->
+        <Border Grid.Row="2" Background="White" Padding="20,12">
+            <Grid>
+                <ui:Button Content="Отмена" HorizontalAlignment="Left"
+                           Appearance="Secondary" Width="120" Click="Cancel_Click"/>
+                <ui:Button Content="🧾 Сформировать счёт"   HorizontalAlignment="Right"
+                           Width="200" Height="40" Margin="0,0,240,0"
+                           Click="GenerateBill_Click"/>
+                <ui:Button x:Name="btnFinishAppointment" Content="✓  Завершить приём" HorizontalAlignment="Right"
+                           Width="200" Height="40" Click="FinishAppointment_Click"
+                           Foreground="White" Background="#4CAF50"/>
+            </Grid>
+        </Border>
+    </Grid>
+</Window>

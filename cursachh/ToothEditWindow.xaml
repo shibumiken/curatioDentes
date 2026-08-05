@@ -1,0 +1,51 @@
+﻿<Window x:Class="cursachh.ToothEditWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:local="clr-namespace:cursachh"
+        Icon="/Pictures/icon.png"
+        mc:Ignorable="d" xmlns:ui="http://schemas.lepo.co/wpfui/2022/xaml"
+        Title="Редактирование зуба" Height="550" Width="600"
+        WindowStartupLocation="CenterOwner" >
+    <ScrollViewer VerticalScrollBarVisibility="Auto">
+    <StackPanel Margin="24">
+        <!-- Заголовок -->
+        <ui:TextBlock Text="Редактирование зуба" FontSize="24" FontWeight="SemiBold" Margin="0,0,0,20"/>
+
+        <!-- Номер зуба -->
+        <ui:TextBlock Text="Номер зуба" FontWeight="SemiBold" Margin="0,0,0,4"/>
+        <ui:TextBox x:Name="txtToothNumber" IsReadOnly="True" Margin="0,0,0,16"/>
+
+        <!-- Статус -->
+        <ui:TextBlock Text="Статус зуба" FontWeight="SemiBold" Margin="0,0,0,4"/>
+        <ComboBox x:Name="cmbStatus" Margin="0,0,0,16">
+            <ComboBoxItem Content="здоровый"/>
+            <ComboBoxItem Content="требуется лечение"/>
+            <ComboBoxItem Content="в процессе лечения"/>
+            <ComboBoxItem Content="требуется коронка"/>
+            <ComboBoxItem Content="лечение завершено"/>
+            <ComboBoxItem Content="удалён"/>
+        </ComboBox>
+
+        <!-- Диагноз -->
+        <ui:TextBlock Text="Диагноз" FontWeight="SemiBold" Margin="0,0,0,4"/>
+        <ui:TextBox x:Name="txtDiagnosis" TextWrapping="Wrap" AcceptsReturn="True" Height="60" Margin="0,0,0,16"/>
+
+        <!-- Заметки -->
+        <ui:TextBlock Text="Заметки по зубу" FontWeight="SemiBold" Margin="0,0,0,4"/>
+        <ui:TextBox x:Name="txtNotes" TextWrapping="Wrap" AcceptsReturn="True" Height="100" Margin="0,0,0,16"/>
+
+        <!-- Рентген зуба -->
+        <ui:TextBlock Text="Рентген зуба" FontWeight="SemiBold" Margin="0,0,0,4"/>
+        <ui:Button Content="Загрузить рентген" Width="180" HorizontalAlignment="Left" Click="LoadXray_Click" Margin="0,0,0,8"/>
+        <Image x:Name="imgToothXray" MaxHeight="200" Stretch="Uniform" Visibility="Collapsed" Margin="0,0,0,16"/>
+
+        <!-- Кнопки -->
+        <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" Margin="0,24,0,0">
+            <ui:Button Content="Отмена" Width="130" Margin="0,0,12,0" Appearance="Secondary" Click="Cancel_Click"/>
+            <ui:Button Content="Сохранить изменения" Width="180" Appearance="Primary" Click="Save_Click"/>
+        </StackPanel>
+        </StackPanel>
+    </ScrollViewer>
+</Window>

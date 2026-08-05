@@ -1,0 +1,1040 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<edmx:Edmx Version="3.0" xmlns:edmx="http://schemas.microsoft.com/ado/2009/11/edmx">
+  <!-- EF Runtime content -->
+  <edmx:Runtime>
+    <!-- SSDL content -->
+    <edmx:StorageModels>
+      <Schema Namespace="Хранилище Model" Provider="System.Data.SqlClient" ProviderManifestToken="2008" Alias="Self" xmlns:store="http://schemas.microsoft.com/ado/2007/12/edm/EntityStoreSchemaGenerator" xmlns:customannotation="http://schemas.microsoft.com/ado/2013/11/edm/customannotation" xmlns="http://schemas.microsoft.com/ado/2009/11/edm/ssdl">
+        <EntityType Name="bills">
+          <Key>
+            <PropertyRef Name="id" />
+          </Key>
+          <Property Name="id" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="visit_id" Type="int" Nullable="false" />
+          <Property Name="patient_id" Type="int" Nullable="false" />
+          <Property Name="doctor_id" Type="int" Nullable="false" />
+          <Property Name="total_amount" Type="int" Nullable="false" />
+          <Property Name="status_" Type="nvarchar" MaxLength="50" Nullable="false" />
+          <Property Name="items_json" Type="nvarchar(max)" />
+          <Property Name="file_path" Type="nvarchar" MaxLength="500" />
+          <Property Name="created_at" Type="datetime" Nullable="false" />
+          <Property Name="paid_at" Type="datetime" />
+          <Property Name="notes" Type="nvarchar" MaxLength="500" />
+        </EntityType>
+        <EntityType Name="doctors">
+          <Key>
+            <PropertyRef Name="id" />
+          </Key>
+          <Property Name="id" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="user_id" Type="int" />
+          <Property Name="name_" Type="nvarchar" MaxLength="255" Nullable="false" />
+          <Property Name="speciality" Type="nvarchar" MaxLength="255" Nullable="false" />
+          <Property Name="salary_percentage" Type="int" Nullable="false" />
+        </EntityType>
+        <EntityType Name="expenses">
+          <Key>
+            <PropertyRef Name="id" />
+          </Key>
+          <Property Name="id" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="title" Type="nvarchar" MaxLength="255" Nullable="false" />
+          <Property Name="category" Type="nvarchar" MaxLength="100" Nullable="false" />
+          <Property Name="amount" Type="decimal" Precision="18" Scale="2" Nullable="false" />
+          <Property Name="created_at" Type="datetime" Nullable="false" />
+        </EntityType>
+        <EntityType Name="medical_cards">
+          <Key>
+            <PropertyRef Name="id" />
+          </Key>
+          <Property Name="id" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="patient_id" Type="int" Nullable="false" />
+          <Property Name="notes" Type="nvarchar" MaxLength="500" />
+          <Property Name="jaw_xray_image" Type="nvarchar" MaxLength="255" />
+          <Property Name="created_at" Type="datetime" />
+          <Property Name="doctor_id" Type="int" />
+        </EntityType>
+        <EntityType Name="patients">
+          <Key>
+            <PropertyRef Name="id" />
+          </Key>
+          <Property Name="id" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="user_id" Type="int" />
+          <Property Name="name_" Type="nvarchar" MaxLength="255" Nullable="false" />
+          <Property Name="birth_date" Type="date" Nullable="false" />
+          <Property Name="notes" Type="nvarchar" MaxLength="500" />
+        </EntityType>
+        <EntityType Name="services">
+          <Key>
+            <PropertyRef Name="Id" />
+          </Key>
+          <Property Name="Id" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="name" Type="nvarchar" MaxLength="255" Nullable="false" />
+          <Property Name="price" Type="int" Nullable="false" />
+          <Property Name="category" Type="nvarchar" MaxLength="100" />
+          <Property Name="created_at" Type="datetime" />
+        </EntityType>
+        <EntityType Name="sysdiagrams">
+          <Key>
+            <PropertyRef Name="diagram_id" />
+          </Key>
+          <Property Name="name" Type="nvarchar" MaxLength="128" Nullable="false" />
+          <Property Name="principal_id" Type="int" Nullable="false" />
+          <Property Name="diagram_id" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="version" Type="int" />
+          <Property Name="definition" Type="varbinary(max)" />
+        </EntityType>
+        <EntityType Name="teeth">
+          <Key>
+            <PropertyRef Name="id" />
+          </Key>
+          <Property Name="id" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="medical_card_id" Type="int" Nullable="false" />
+          <Property Name="tooth_number" Type="nvarchar" MaxLength="10" Nullable="false" />
+          <Property Name="status_" Type="nvarchar" MaxLength="20" />
+          <Property Name="diagnosis" Type="nvarchar" MaxLength="255" />
+          <Property Name="notes" Type="nvarchar" MaxLength="500" />
+          <Property Name="xray_image" Type="nvarchar" MaxLength="255" />
+          <Property Name="updated_at" Type="datetime" />
+        </EntityType>
+        <EntityType Name="treatment_plans">
+          <Key>
+            <PropertyRef Name="id" />
+          </Key>
+          <Property Name="id" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="visit_id" Type="int" Nullable="false" />
+          <Property Name="service_id" Type="int" />
+          <Property Name="service_name" Type="nvarchar" MaxLength="255" Nullable="false" />
+          <Property Name="tooth_number" Type="nvarchar" MaxLength="10" />
+          <Property Name="price" Type="int" Nullable="false" />
+          <Property Name="notes" Type="nvarchar" MaxLength="500" />
+          <Property Name="is_done" Type="bit" Nullable="false" />
+          <Property Name="created_at" Type="datetime" Nullable="false" />
+        </EntityType>
+        <EntityType Name="treatments">
+          <Key>
+            <PropertyRef Name="id" />
+          </Key>
+          <Property Name="id" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="tooth_id" Type="int" />
+          <Property Name="doctor_id" Type="int" Nullable="false" />
+          <Property Name="name_" Type="nvarchar" MaxLength="255" Nullable="false" />
+          <Property Name="price" Type="int" Nullable="false" />
+          <Property Name="status_" Type="nvarchar" MaxLength="30" />
+          <Property Name="treatment_date" Type="date" />
+          <Property Name="notes" Type="nvarchar" MaxLength="500" />
+          <Property Name="created_at" Type="datetime" />
+          <Property Name="visit_id" Type="int" />
+        </EntityType>
+        <EntityType Name="users">
+          <Key>
+            <PropertyRef Name="id" />
+          </Key>
+          <Property Name="id" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="email" Type="nvarchar" MaxLength="255" Nullable="false" />
+          <Property Name="password_" Type="nvarchar" MaxLength="255" Nullable="false" />
+          <Property Name="role_" Type="nvarchar" MaxLength="20" Nullable="false" />
+          <Property Name="name_" Type="nvarchar" MaxLength="255" Nullable="false" />
+        </EntityType>
+        <EntityType Name="visits">
+          <Key>
+            <PropertyRef Name="id" />
+          </Key>
+          <Property Name="id" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="patient_id" Type="int" Nullable="false" />
+          <Property Name="doctor_id" Type="int" Nullable="false" />
+          <Property Name="visit_datetime" Type="datetime" Nullable="false" />
+          <Property Name="notes" Type="nvarchar" MaxLength="500" />
+          <Property Name="created_at" Type="datetime" />
+          <Property Name="status_" Type="nvarchar" MaxLength="50" />
+          <Property Name="created_by_role" Type="nvarchar" MaxLength="20" />
+          <Property Name="is_confirmed" Type="bit" />
+          <Property Name="protocol" Type="nvarchar(max)" />
+        </EntityType>
+        <Association Name="FK__doctors__user_id__3A81B327">
+          <End Role="users" Type="Self.users" Multiplicity="0..1" />
+          <End Role="doctors" Type="Self.doctors" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="users">
+              <PropertyRef Name="id" />
+            </Principal>
+            <Dependent Role="doctors">
+              <PropertyRef Name="user_id" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK__medical_c__patie__4222D4EF">
+          <End Role="patients" Type="Self.patients" Multiplicity="1">
+            <OnDelete Action="Cascade" />
+          </End>
+          <End Role="medical_cards" Type="Self.medical_cards" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="patients">
+              <PropertyRef Name="id" />
+            </Principal>
+            <Dependent Role="medical_cards">
+              <PropertyRef Name="patient_id" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK__patients__user_i__3D5E1FD2">
+          <End Role="users" Type="Self.users" Multiplicity="0..1" />
+          <End Role="patients" Type="Self.patients" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="users">
+              <PropertyRef Name="id" />
+            </Principal>
+            <Dependent Role="patients">
+              <PropertyRef Name="user_id" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK__teeth__medical_c__47DBAE45">
+          <End Role="medical_cards" Type="Self.medical_cards" Multiplicity="1">
+            <OnDelete Action="Cascade" />
+          </End>
+          <End Role="teeth" Type="Self.teeth" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="medical_cards">
+              <PropertyRef Name="id" />
+            </Principal>
+            <Dependent Role="teeth">
+              <PropertyRef Name="medical_card_id" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK__treatment__docto__4E88ABD4">
+          <End Role="doctors" Type="Self.doctors" Multiplicity="1" />
+          <End Role="treatments" Type="Self.treatments" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="doctors">
+              <PropertyRef Name="id" />
+            </Principal>
+            <Dependent Role="treatments">
+              <PropertyRef Name="doctor_id" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK__visits__doctor_i__5EBF139D">
+          <End Role="doctors" Type="Self.doctors" Multiplicity="1" />
+          <End Role="visits" Type="Self.visits" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="doctors">
+              <PropertyRef Name="id" />
+            </Principal>
+            <Dependent Role="visits">
+              <PropertyRef Name="doctor_id" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK__visits__patient___5DCAEF64">
+          <End Role="patients" Type="Self.patients" Multiplicity="1">
+            <OnDelete Action="Cascade" />
+          </End>
+          <End Role="visits" Type="Self.visits" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="patients">
+              <PropertyRef Name="id" />
+            </Principal>
+            <Dependent Role="visits">
+              <PropertyRef Name="patient_id" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_bills_doctors">
+          <End Role="doctors" Type="Self.doctors" Multiplicity="1" />
+          <End Role="bills" Type="Self.bills" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="doctors">
+              <PropertyRef Name="id" />
+            </Principal>
+            <Dependent Role="bills">
+              <PropertyRef Name="doctor_id" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_bills_patients">
+          <End Role="patients" Type="Self.patients" Multiplicity="1" />
+          <End Role="bills" Type="Self.bills" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="patients">
+              <PropertyRef Name="id" />
+            </Principal>
+            <Dependent Role="bills">
+              <PropertyRef Name="patient_id" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_bills_visits">
+          <End Role="visits" Type="Self.visits" Multiplicity="1" />
+          <End Role="bills" Type="Self.bills" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="visits">
+              <PropertyRef Name="id" />
+            </Principal>
+            <Dependent Role="bills">
+              <PropertyRef Name="visit_id" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_medical_cards_doctors">
+          <End Role="doctors" Type="Self.doctors" Multiplicity="0..1" />
+          <End Role="medical_cards" Type="Self.medical_cards" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="doctors">
+              <PropertyRef Name="id" />
+            </Principal>
+            <Dependent Role="medical_cards">
+              <PropertyRef Name="doctor_id" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_treatment_plans_services">
+          <End Role="services" Type="Self.services" Multiplicity="0..1" />
+          <End Role="treatment_plans" Type="Self.treatment_plans" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="services">
+              <PropertyRef Name="Id" />
+            </Principal>
+            <Dependent Role="treatment_plans">
+              <PropertyRef Name="service_id" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_treatment_plans_visits">
+          <End Role="visits" Type="Self.visits" Multiplicity="1" />
+          <End Role="treatment_plans" Type="Self.treatment_plans" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="visits">
+              <PropertyRef Name="id" />
+            </Principal>
+            <Dependent Role="treatment_plans">
+              <PropertyRef Name="visit_id" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_treatments_teeth">
+          <End Role="teeth" Type="Self.teeth" Multiplicity="0..1" />
+          <End Role="treatments" Type="Self.treatments" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="teeth">
+              <PropertyRef Name="id" />
+            </Principal>
+            <Dependent Role="treatments">
+              <PropertyRef Name="tooth_id" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_treatments_visits">
+          <End Role="visits" Type="Self.visits" Multiplicity="0..1">
+            <OnDelete Action="Cascade" />
+          </End>
+          <End Role="treatments" Type="Self.treatments" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="visits">
+              <PropertyRef Name="id" />
+            </Principal>
+            <Dependent Role="treatments">
+              <PropertyRef Name="visit_id" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <EntityContainer Name="Хранилище ModelContainer">
+          <EntitySet Name="bills" EntityType="Self.bills" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="doctors" EntityType="Self.doctors" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="expenses" EntityType="Self.expenses" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="medical_cards" EntityType="Self.medical_cards" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="patients" EntityType="Self.patients" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="services" EntityType="Self.services" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="sysdiagrams" EntityType="Self.sysdiagrams" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="teeth" EntityType="Self.teeth" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="treatment_plans" EntityType="Self.treatment_plans" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="treatments" EntityType="Self.treatments" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="users" EntityType="Self.users" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="visits" EntityType="Self.visits" Schema="dbo" store:Type="Tables" />
+          <AssociationSet Name="FK__doctors__user_id__3A81B327" Association="Self.FK__doctors__user_id__3A81B327">
+            <End Role="users" EntitySet="users" />
+            <End Role="doctors" EntitySet="doctors" />
+          </AssociationSet>
+          <AssociationSet Name="FK__medical_c__patie__4222D4EF" Association="Self.FK__medical_c__patie__4222D4EF">
+            <End Role="patients" EntitySet="patients" />
+            <End Role="medical_cards" EntitySet="medical_cards" />
+          </AssociationSet>
+          <AssociationSet Name="FK__patients__user_i__3D5E1FD2" Association="Self.FK__patients__user_i__3D5E1FD2">
+            <End Role="users" EntitySet="users" />
+            <End Role="patients" EntitySet="patients" />
+          </AssociationSet>
+          <AssociationSet Name="FK__teeth__medical_c__47DBAE45" Association="Self.FK__teeth__medical_c__47DBAE45">
+            <End Role="medical_cards" EntitySet="medical_cards" />
+            <End Role="teeth" EntitySet="teeth" />
+          </AssociationSet>
+          <AssociationSet Name="FK__treatment__docto__4E88ABD4" Association="Self.FK__treatment__docto__4E88ABD4">
+            <End Role="doctors" EntitySet="doctors" />
+            <End Role="treatments" EntitySet="treatments" />
+          </AssociationSet>
+          <AssociationSet Name="FK__visits__doctor_i__5EBF139D" Association="Self.FK__visits__doctor_i__5EBF139D">
+            <End Role="doctors" EntitySet="doctors" />
+            <End Role="visits" EntitySet="visits" />
+          </AssociationSet>
+          <AssociationSet Name="FK__visits__patient___5DCAEF64" Association="Self.FK__visits__patient___5DCAEF64">
+            <End Role="patients" EntitySet="patients" />
+            <End Role="visits" EntitySet="visits" />
+          </AssociationSet>
+          <AssociationSet Name="FK_bills_doctors" Association="Self.FK_bills_doctors">
+            <End Role="doctors" EntitySet="doctors" />
+            <End Role="bills" EntitySet="bills" />
+          </AssociationSet>
+          <AssociationSet Name="FK_bills_patients" Association="Self.FK_bills_patients">
+            <End Role="patients" EntitySet="patients" />
+            <End Role="bills" EntitySet="bills" />
+          </AssociationSet>
+          <AssociationSet Name="FK_bills_visits" Association="Self.FK_bills_visits">
+            <End Role="visits" EntitySet="visits" />
+            <End Role="bills" EntitySet="bills" />
+          </AssociationSet>
+          <AssociationSet Name="FK_medical_cards_doctors" Association="Self.FK_medical_cards_doctors">
+            <End Role="doctors" EntitySet="doctors" />
+            <End Role="medical_cards" EntitySet="medical_cards" />
+          </AssociationSet>
+          <AssociationSet Name="FK_treatment_plans_services" Association="Self.FK_treatment_plans_services">
+            <End Role="services" EntitySet="services" />
+            <End Role="treatment_plans" EntitySet="treatment_plans" />
+          </AssociationSet>
+          <AssociationSet Name="FK_treatment_plans_visits" Association="Self.FK_treatment_plans_visits">
+            <End Role="visits" EntitySet="visits" />
+            <End Role="treatment_plans" EntitySet="treatment_plans" />
+          </AssociationSet>
+          <AssociationSet Name="FK_treatments_teeth" Association="Self.FK_treatments_teeth">
+            <End Role="teeth" EntitySet="teeth" />
+            <End Role="treatments" EntitySet="treatments" />
+          </AssociationSet>
+          <AssociationSet Name="FK_treatments_visits" Association="Self.FK_treatments_visits">
+            <End Role="visits" EntitySet="visits" />
+            <End Role="treatments" EntitySet="treatments" />
+          </AssociationSet>
+        </EntityContainer>
+      </Schema>
+    </edmx:StorageModels>
+    <!-- CSDL content -->
+    <edmx:ConceptualModels>
+      <Schema Namespace="Model" Alias="Self" annotation:UseStrongSpatialTypes="false" xmlns:annotation="http://schemas.microsoft.com/ado/2009/02/edm/annotation" xmlns:customannotation="http://schemas.microsoft.com/ado/2013/11/edm/customannotation" xmlns="http://schemas.microsoft.com/ado/2009/11/edm">
+        <EntityType Name="bills">
+          <Key>
+            <PropertyRef Name="id" />
+          </Key>
+          <Property Name="id" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="visit_id" Type="Int32" Nullable="false" />
+          <Property Name="patient_id" Type="Int32" Nullable="false" />
+          <Property Name="doctor_id" Type="Int32" Nullable="false" />
+          <Property Name="total_amount" Type="Int32" Nullable="false" />
+          <Property Name="status_" Type="String" MaxLength="50" FixedLength="false" Unicode="true" Nullable="false" />
+          <Property Name="items_json" Type="String" MaxLength="Max" FixedLength="false" Unicode="true" />
+          <Property Name="file_path" Type="String" MaxLength="500" FixedLength="false" Unicode="true" />
+          <Property Name="created_at" Type="DateTime" Nullable="false" Precision="3" />
+          <Property Name="paid_at" Type="DateTime" Precision="3" />
+          <Property Name="notes" Type="String" MaxLength="500" FixedLength="false" Unicode="true" />
+          <NavigationProperty Name="doctors" Relationship="Self.FK_bills_doctors" FromRole="bills" ToRole="doctors" />
+          <NavigationProperty Name="patients" Relationship="Self.FK_bills_patients" FromRole="bills" ToRole="patients" />
+          <NavigationProperty Name="visits" Relationship="Self.FK_bills_visits" FromRole="bills" ToRole="visits" />
+        </EntityType>
+        <EntityType Name="doctors">
+          <Key>
+            <PropertyRef Name="id" />
+          </Key>
+          <Property Name="id" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="user_id" Type="Int32" />
+          <Property Name="name_" Type="String" MaxLength="255" FixedLength="false" Unicode="true" Nullable="false" />
+          <Property Name="speciality" Type="String" MaxLength="255" FixedLength="false" Unicode="true" Nullable="false" />
+          <Property Name="salary_percentage" Type="Int32" Nullable="false" />
+          <NavigationProperty Name="bills" Relationship="Self.FK_bills_doctors" FromRole="doctors" ToRole="bills" />
+          <NavigationProperty Name="users" Relationship="Self.FK__doctors__user_id__3A81B327" FromRole="doctors" ToRole="users" />
+          <NavigationProperty Name="treatments" Relationship="Self.FK__treatment__docto__4E88ABD4" FromRole="doctors" ToRole="treatments" />
+          <NavigationProperty Name="visits" Relationship="Self.FK__visits__doctor_i__5EBF139D" FromRole="doctors" ToRole="visits" />
+          <NavigationProperty Name="medical_cards" Relationship="Self.FK_medical_cards_doctors" FromRole="doctors" ToRole="medical_cards" />
+        </EntityType>
+        <EntityType Name="expenses">
+          <Key>
+            <PropertyRef Name="id" />
+          </Key>
+          <Property Name="id" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="title" Type="String" MaxLength="255" FixedLength="false" Unicode="true" Nullable="false" />
+          <Property Name="category" Type="String" MaxLength="100" FixedLength="false" Unicode="true" Nullable="false" />
+          <Property Name="amount" Type="Decimal" Precision="18" Scale="2" Nullable="false" />
+          <Property Name="created_at" Type="DateTime" Nullable="false" Precision="3" />
+        </EntityType>
+        <EntityType Name="medical_cards">
+          <Key>
+            <PropertyRef Name="id" />
+          </Key>
+          <Property Name="id" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="patient_id" Type="Int32" Nullable="false" />
+          <Property Name="notes" Type="String" MaxLength="500" FixedLength="false" Unicode="true" />
+          <Property Name="jaw_xray_image" Type="String" MaxLength="255" FixedLength="false" Unicode="true" />
+          <Property Name="created_at" Type="DateTime" Precision="3" />
+          <Property Name="doctor_id" Type="Int32" />
+          <NavigationProperty Name="doctors" Relationship="Self.FK_medical_cards_doctors" FromRole="medical_cards" ToRole="doctors" />
+          <NavigationProperty Name="patients" Relationship="Self.FK__medical_c__patie__4222D4EF" FromRole="medical_cards" ToRole="patients" />
+          <NavigationProperty Name="teeth" Relationship="Self.FK__teeth__medical_c__47DBAE45" FromRole="medical_cards" ToRole="teeth" />
+        </EntityType>
+        <EntityType Name="patients">
+          <Key>
+            <PropertyRef Name="id" />
+          </Key>
+          <Property Name="id" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="user_id" Type="Int32" />
+          <Property Name="name_" Type="String" MaxLength="255" FixedLength="false" Unicode="true" Nullable="false" />
+          <Property Name="birth_date" Type="DateTime" Nullable="false" Precision="0" />
+          <Property Name="notes" Type="String" MaxLength="500" FixedLength="false" Unicode="true" />
+          <NavigationProperty Name="bills" Relationship="Self.FK_bills_patients" FromRole="patients" ToRole="bills" />
+          <NavigationProperty Name="medical_cards" Relationship="Self.FK__medical_c__patie__4222D4EF" FromRole="patients" ToRole="medical_cards" />
+          <NavigationProperty Name="users" Relationship="Self.FK__patients__user_i__3D5E1FD2" FromRole="patients" ToRole="users" />
+          <NavigationProperty Name="visits" Relationship="Self.FK__visits__patient___5DCAEF64" FromRole="patients" ToRole="visits" />
+        </EntityType>
+        <EntityType Name="services">
+          <Key>
+            <PropertyRef Name="Id" />
+          </Key>
+          <Property Name="Id" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="name" Type="String" MaxLength="255" FixedLength="false" Unicode="true" Nullable="false" />
+          <Property Name="price" Type="Int32" Nullable="false" />
+          <Property Name="category" Type="String" MaxLength="100" FixedLength="false" Unicode="true" />
+          <Property Name="created_at" Type="DateTime" Precision="3" />
+          <NavigationProperty Name="treatment_plans" Relationship="Self.FK_treatment_plans_services" FromRole="services" ToRole="treatment_plans" />
+        </EntityType>
+        <EntityType Name="sysdiagrams">
+          <Key>
+            <PropertyRef Name="diagram_id" />
+          </Key>
+          <Property Name="name" Type="String" MaxLength="128" FixedLength="false" Unicode="true" Nullable="false" />
+          <Property Name="principal_id" Type="Int32" Nullable="false" />
+          <Property Name="diagram_id" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="version" Type="Int32" />
+          <Property Name="definition" Type="Binary" MaxLength="Max" FixedLength="false" />
+        </EntityType>
+        <EntityType Name="teeth">
+          <Key>
+            <PropertyRef Name="id" />
+          </Key>
+          <Property Name="id" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="medical_card_id" Type="Int32" Nullable="false" />
+          <Property Name="tooth_number" Type="String" MaxLength="10" FixedLength="false" Unicode="true" Nullable="false" />
+          <Property Name="status_" Type="String" MaxLength="20" FixedLength="false" Unicode="true" />
+          <Property Name="diagnosis" Type="String" MaxLength="255" FixedLength="false" Unicode="true" />
+          <Property Name="notes" Type="String" MaxLength="500" FixedLength="false" Unicode="true" />
+          <Property Name="xray_image" Type="String" MaxLength="255" FixedLength="false" Unicode="true" />
+          <Property Name="updated_at" Type="DateTime" Precision="3" />
+          <NavigationProperty Name="medical_cards" Relationship="Self.FK__teeth__medical_c__47DBAE45" FromRole="teeth" ToRole="medical_cards" />
+          <NavigationProperty Name="treatments" Relationship="Self.FK_treatments_teeth" FromRole="teeth" ToRole="treatments" />
+        </EntityType>
+        <EntityType Name="treatment_plans">
+          <Key>
+            <PropertyRef Name="id" />
+          </Key>
+          <Property Name="id" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="visit_id" Type="Int32" Nullable="false" />
+          <Property Name="service_id" Type="Int32" />
+          <Property Name="service_name" Type="String" MaxLength="255" FixedLength="false" Unicode="true" Nullable="false" />
+          <Property Name="tooth_number" Type="String" MaxLength="10" FixedLength="false" Unicode="true" />
+          <Property Name="price" Type="Int32" Nullable="false" />
+          <Property Name="notes" Type="String" MaxLength="500" FixedLength="false" Unicode="true" />
+          <Property Name="is_done" Type="Boolean" Nullable="false" />
+          <Property Name="created_at" Type="DateTime" Nullable="false" Precision="3" />
+          <NavigationProperty Name="services" Relationship="Self.FK_treatment_plans_services" FromRole="treatment_plans" ToRole="services" />
+          <NavigationProperty Name="visits" Relationship="Self.FK_treatment_plans_visits" FromRole="treatment_plans" ToRole="visits" />
+        </EntityType>
+        <EntityType Name="treatments">
+          <Key>
+            <PropertyRef Name="id" />
+          </Key>
+          <Property Name="id" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="tooth_id" Type="Int32" />
+          <Property Name="doctor_id" Type="Int32" Nullable="false" />
+          <Property Name="name_" Type="String" MaxLength="255" FixedLength="false" Unicode="true" Nullable="false" />
+          <Property Name="price" Type="Int32" Nullable="false" />
+          <Property Name="status_" Type="String" MaxLength="30" FixedLength="false" Unicode="true" />
+          <Property Name="treatment_date" Type="DateTime" Precision="0" />
+          <Property Name="notes" Type="String" MaxLength="500" FixedLength="false" Unicode="true" />
+          <Property Name="created_at" Type="DateTime" Precision="3" />
+          <Property Name="visit_id" Type="Int32" />
+          <NavigationProperty Name="doctors" Relationship="Self.FK__treatment__docto__4E88ABD4" FromRole="treatments" ToRole="doctors" />
+          <NavigationProperty Name="teeth" Relationship="Self.FK_treatments_teeth" FromRole="treatments" ToRole="teeth" />
+          <NavigationProperty Name="visits" Relationship="Self.FK_treatments_visits" FromRole="treatments" ToRole="visits" />
+        </EntityType>
+        <EntityType Name="users">
+          <Key>
+            <PropertyRef Name="id" />
+          </Key>
+          <Property Name="id" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="email" Type="String" MaxLength="255" FixedLength="false" Unicode="true" Nullable="false" />
+          <Property Name="password_" Type="String" MaxLength="255" FixedLength="false" Unicode="true" Nullable="false" />
+          <Property Name="role_" Type="String" MaxLength="20" FixedLength="false" Unicode="true" Nullable="false" />
+          <Property Name="name_" Type="String" MaxLength="255" FixedLength="false" Unicode="true" Nullable="false" />
+          <NavigationProperty Name="doctors" Relationship="Self.FK__doctors__user_id__3A81B327" FromRole="users" ToRole="doctors" />
+          <NavigationProperty Name="patients" Relationship="Self.FK__patients__user_i__3D5E1FD2" FromRole="users" ToRole="patients" />
+        </EntityType>
+        <EntityType Name="visits">
+          <Key>
+            <PropertyRef Name="id" />
+          </Key>
+          <Property Name="id" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="patient_id" Type="Int32" Nullable="false" />
+          <Property Name="doctor_id" Type="Int32" Nullable="false" />
+          <Property Name="visit_datetime" Type="DateTime" Nullable="false" Precision="3" />
+          <Property Name="notes" Type="String" MaxLength="500" FixedLength="false" Unicode="true" />
+          <Property Name="created_at" Type="DateTime" Precision="3" />
+          <Property Name="status_" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="created_by_role" Type="String" MaxLength="20" FixedLength="false" Unicode="true" />
+          <Property Name="is_confirmed" Type="Boolean" />
+          <Property Name="protocol" Type="String" MaxLength="Max" FixedLength="false" Unicode="true" />
+          <NavigationProperty Name="bills" Relationship="Self.FK_bills_visits" FromRole="visits" ToRole="bills" />
+          <NavigationProperty Name="doctors" Relationship="Self.FK__visits__doctor_i__5EBF139D" FromRole="visits" ToRole="doctors" />
+          <NavigationProperty Name="patients" Relationship="Self.FK__visits__patient___5DCAEF64" FromRole="visits" ToRole="patients" />
+          <NavigationProperty Name="treatment_plans" Relationship="Self.FK_treatment_plans_visits" FromRole="visits" ToRole="treatment_plans" />
+          <NavigationProperty Name="treatments" Relationship="Self.FK_treatments_visits" FromRole="visits" ToRole="treatments" />
+        </EntityType>
+        <Association Name="FK_bills_doctors">
+          <End Role="doctors" Type="Self.doctors" Multiplicity="1" />
+          <End Role="bills" Type="Self.bills" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="doctors">
+              <PropertyRef Name="id" />
+            </Principal>
+            <Dependent Role="bills">
+              <PropertyRef Name="doctor_id" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_bills_patients">
+          <End Role="patients" Type="Self.patients" Multiplicity="1" />
+          <End Role="bills" Type="Self.bills" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="patients">
+              <PropertyRef Name="id" />
+            </Principal>
+            <Dependent Role="bills">
+              <PropertyRef Name="patient_id" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_bills_visits">
+          <End Role="visits" Type="Self.visits" Multiplicity="1" />
+          <End Role="bills" Type="Self.bills" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="visits">
+              <PropertyRef Name="id" />
+            </Principal>
+            <Dependent Role="bills">
+              <PropertyRef Name="visit_id" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK__doctors__user_id__3A81B327">
+          <End Role="users" Type="Self.users" Multiplicity="0..1" />
+          <End Role="doctors" Type="Self.doctors" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="users">
+              <PropertyRef Name="id" />
+            </Principal>
+            <Dependent Role="doctors">
+              <PropertyRef Name="user_id" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK__treatment__docto__4E88ABD4">
+          <End Role="doctors" Type="Self.doctors" Multiplicity="1" />
+          <End Role="treatments" Type="Self.treatments" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="doctors">
+              <PropertyRef Name="id" />
+            </Principal>
+            <Dependent Role="treatments">
+              <PropertyRef Name="doctor_id" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK__visits__doctor_i__5EBF139D">
+          <End Role="doctors" Type="Self.doctors" Multiplicity="1" />
+          <End Role="visits" Type="Self.visits" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="doctors">
+              <PropertyRef Name="id" />
+            </Principal>
+            <Dependent Role="visits">
+              <PropertyRef Name="doctor_id" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_medical_cards_doctors">
+          <End Role="doctors" Type="Self.doctors" Multiplicity="0..1" />
+          <End Role="medical_cards" Type="Self.medical_cards" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="doctors">
+              <PropertyRef Name="id" />
+            </Principal>
+            <Dependent Role="medical_cards">
+              <PropertyRef Name="doctor_id" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK__medical_c__patie__4222D4EF">
+          <End Role="patients" Type="Self.patients" Multiplicity="1">
+            <OnDelete Action="Cascade" />
+          </End>
+          <End Role="medical_cards" Type="Self.medical_cards" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="patients">
+              <PropertyRef Name="id" />
+            </Principal>
+            <Dependent Role="medical_cards">
+              <PropertyRef Name="patient_id" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK__teeth__medical_c__47DBAE45">
+          <End Role="medical_cards" Type="Self.medical_cards" Multiplicity="1">
+            <OnDelete Action="Cascade" />
+          </End>
+          <End Role="teeth" Type="Self.teeth" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="medical_cards">
+              <PropertyRef Name="id" />
+            </Principal>
+            <Dependent Role="teeth">
+              <PropertyRef Name="medical_card_id" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK__patients__user_i__3D5E1FD2">
+          <End Role="users" Type="Self.users" Multiplicity="0..1" />
+          <End Role="patients" Type="Self.patients" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="users">
+              <PropertyRef Name="id" />
+            </Principal>
+            <Dependent Role="patients">
+              <PropertyRef Name="user_id" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK__visits__patient___5DCAEF64">
+          <End Role="patients" Type="Self.patients" Multiplicity="1">
+            <OnDelete Action="Cascade" />
+          </End>
+          <End Role="visits" Type="Self.visits" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="patients">
+              <PropertyRef Name="id" />
+            </Principal>
+            <Dependent Role="visits">
+              <PropertyRef Name="patient_id" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_treatment_plans_services">
+          <End Role="services" Type="Self.services" Multiplicity="0..1" />
+          <End Role="treatment_plans" Type="Self.treatment_plans" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="services">
+              <PropertyRef Name="Id" />
+            </Principal>
+            <Dependent Role="treatment_plans">
+              <PropertyRef Name="service_id" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_treatments_teeth">
+          <End Role="teeth" Type="Self.teeth" Multiplicity="0..1" />
+          <End Role="treatments" Type="Self.treatments" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="teeth">
+              <PropertyRef Name="id" />
+            </Principal>
+            <Dependent Role="treatments">
+              <PropertyRef Name="tooth_id" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_treatment_plans_visits">
+          <End Role="visits" Type="Self.visits" Multiplicity="1" />
+          <End Role="treatment_plans" Type="Self.treatment_plans" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="visits">
+              <PropertyRef Name="id" />
+            </Principal>
+            <Dependent Role="treatment_plans">
+              <PropertyRef Name="visit_id" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_treatments_visits">
+          <End Role="visits" Type="Self.visits" Multiplicity="0..1">
+            <OnDelete Action="Cascade" />
+          </End>
+          <End Role="treatments" Type="Self.treatments" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="visits">
+              <PropertyRef Name="id" />
+            </Principal>
+            <Dependent Role="treatments">
+              <PropertyRef Name="visit_id" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <EntityContainer Name="Entities" annotation:LazyLoadingEnabled="true">
+          <EntitySet Name="bills" EntityType="Self.bills" />
+          <EntitySet Name="doctors" EntityType="Self.doctors" />
+          <EntitySet Name="expenses" EntityType="Self.expenses" />
+          <EntitySet Name="medical_cards" EntityType="Self.medical_cards" />
+          <EntitySet Name="patients" EntityType="Self.patients" />
+          <EntitySet Name="services" EntityType="Self.services" />
+          <EntitySet Name="sysdiagrams" EntityType="Self.sysdiagrams" />
+          <EntitySet Name="teeth" EntityType="Self.teeth" />
+          <EntitySet Name="treatment_plans" EntityType="Self.treatment_plans" />
+          <EntitySet Name="treatments" EntityType="Self.treatments" />
+          <EntitySet Name="users" EntityType="Self.users" />
+          <EntitySet Name="visits" EntityType="Self.visits" />
+          <AssociationSet Name="FK_bills_doctors" Association="Self.FK_bills_doctors">
+            <End Role="doctors" EntitySet="doctors" />
+            <End Role="bills" EntitySet="bills" />
+          </AssociationSet>
+          <AssociationSet Name="FK_bills_patients" Association="Self.FK_bills_patients">
+            <End Role="patients" EntitySet="patients" />
+            <End Role="bills" EntitySet="bills" />
+          </AssociationSet>
+          <AssociationSet Name="FK_bills_visits" Association="Self.FK_bills_visits">
+            <End Role="visits" EntitySet="visits" />
+            <End Role="bills" EntitySet="bills" />
+          </AssociationSet>
+          <AssociationSet Name="FK__doctors__user_id__3A81B327" Association="Self.FK__doctors__user_id__3A81B327">
+            <End Role="users" EntitySet="users" />
+            <End Role="doctors" EntitySet="doctors" />
+          </AssociationSet>
+          <AssociationSet Name="FK__treatment__docto__4E88ABD4" Association="Self.FK__treatment__docto__4E88ABD4">
+            <End Role="doctors" EntitySet="doctors" />
+            <End Role="treatments" EntitySet="treatments" />
+          </AssociationSet>
+          <AssociationSet Name="FK__visits__doctor_i__5EBF139D" Association="Self.FK__visits__doctor_i__5EBF139D">
+            <End Role="doctors" EntitySet="doctors" />
+            <End Role="visits" EntitySet="visits" />
+          </AssociationSet>
+          <AssociationSet Name="FK_medical_cards_doctors" Association="Self.FK_medical_cards_doctors">
+            <End Role="doctors" EntitySet="doctors" />
+            <End Role="medical_cards" EntitySet="medical_cards" />
+          </AssociationSet>
+          <AssociationSet Name="FK__medical_c__patie__4222D4EF" Association="Self.FK__medical_c__patie__4222D4EF">
+            <End Role="patients" EntitySet="patients" />
+            <End Role="medical_cards" EntitySet="medical_cards" />
+          </AssociationSet>
+          <AssociationSet Name="FK__teeth__medical_c__47DBAE45" Association="Self.FK__teeth__medical_c__47DBAE45">
+            <End Role="medical_cards" EntitySet="medical_cards" />
+            <End Role="teeth" EntitySet="teeth" />
+          </AssociationSet>
+          <AssociationSet Name="FK__patients__user_i__3D5E1FD2" Association="Self.FK__patients__user_i__3D5E1FD2">
+            <End Role="users" EntitySet="users" />
+            <End Role="patients" EntitySet="patients" />
+          </AssociationSet>
+          <AssociationSet Name="FK__visits__patient___5DCAEF64" Association="Self.FK__visits__patient___5DCAEF64">
+            <End Role="patients" EntitySet="patients" />
+            <End Role="visits" EntitySet="visits" />
+          </AssociationSet>
+          <AssociationSet Name="FK_treatment_plans_services" Association="Self.FK_treatment_plans_services">
+            <End Role="services" EntitySet="services" />
+            <End Role="treatment_plans" EntitySet="treatment_plans" />
+          </AssociationSet>
+          <AssociationSet Name="FK_treatments_teeth" Association="Self.FK_treatments_teeth">
+            <End Role="teeth" EntitySet="teeth" />
+            <End Role="treatments" EntitySet="treatments" />
+          </AssociationSet>
+          <AssociationSet Name="FK_treatment_plans_visits" Association="Self.FK_treatment_plans_visits">
+            <End Role="visits" EntitySet="visits" />
+            <End Role="treatment_plans" EntitySet="treatment_plans" />
+          </AssociationSet>
+          <AssociationSet Name="FK_treatments_visits" Association="Self.FK_treatments_visits">
+            <End Role="visits" EntitySet="visits" />
+            <End Role="treatments" EntitySet="treatments" />
+          </AssociationSet>
+        </EntityContainer>
+      </Schema>
+    </edmx:ConceptualModels>
+    <!-- C-S mapping content -->
+    <edmx:Mappings>
+      <Mapping Space="C-S" xmlns="http://schemas.microsoft.com/ado/2009/11/mapping/cs">
+        <EntityContainerMapping StorageEntityContainer="Хранилище ModelContainer" CdmEntityContainer="Entities">
+          <EntitySetMapping Name="bills">
+            <EntityTypeMapping TypeName="Model.bills">
+              <MappingFragment StoreEntitySet="bills">
+                <ScalarProperty Name="id" ColumnName="id" />
+                <ScalarProperty Name="visit_id" ColumnName="visit_id" />
+                <ScalarProperty Name="patient_id" ColumnName="patient_id" />
+                <ScalarProperty Name="doctor_id" ColumnName="doctor_id" />
+                <ScalarProperty Name="total_amount" ColumnName="total_amount" />
+                <ScalarProperty Name="status_" ColumnName="status_" />
+                <ScalarProperty Name="items_json" ColumnName="items_json" />
+                <ScalarProperty Name="file_path" ColumnName="file_path" />
+                <ScalarProperty Name="created_at" ColumnName="created_at" />
+                <ScalarProperty Name="paid_at" ColumnName="paid_at" />
+                <ScalarProperty Name="notes" ColumnName="notes" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="doctors">
+            <EntityTypeMapping TypeName="Model.doctors">
+              <MappingFragment StoreEntitySet="doctors">
+                <ScalarProperty Name="id" ColumnName="id" />
+                <ScalarProperty Name="user_id" ColumnName="user_id" />
+                <ScalarProperty Name="name_" ColumnName="name_" />
+                <ScalarProperty Name="speciality" ColumnName="speciality" />
+                <ScalarProperty Name="salary_percentage" ColumnName="salary_percentage" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="expenses">
+            <EntityTypeMapping TypeName="Model.expenses">
+              <MappingFragment StoreEntitySet="expenses">
+                <ScalarProperty Name="id" ColumnName="id" />
+                <ScalarProperty Name="title" ColumnName="title" />
+                <ScalarProperty Name="category" ColumnName="category" />
+                <ScalarProperty Name="amount" ColumnName="amount" />
+                <ScalarProperty Name="created_at" ColumnName="created_at" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="medical_cards">
+            <EntityTypeMapping TypeName="Model.medical_cards">
+              <MappingFragment StoreEntitySet="medical_cards">
+                <ScalarProperty Name="id" ColumnName="id" />
+                <ScalarProperty Name="patient_id" ColumnName="patient_id" />
+                <ScalarProperty Name="notes" ColumnName="notes" />
+                <ScalarProperty Name="jaw_xray_image" ColumnName="jaw_xray_image" />
+                <ScalarProperty Name="created_at" ColumnName="created_at" />
+                <ScalarProperty Name="doctor_id" ColumnName="doctor_id" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="patients">
+            <EntityTypeMapping TypeName="Model.patients">
+              <MappingFragment StoreEntitySet="patients">
+                <ScalarProperty Name="id" ColumnName="id" />
+                <ScalarProperty Name="user_id" ColumnName="user_id" />
+                <ScalarProperty Name="name_" ColumnName="name_" />
+                <ScalarProperty Name="birth_date" ColumnName="birth_date" />
+                <ScalarProperty Name="notes" ColumnName="notes" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="services">
+            <EntityTypeMapping TypeName="Model.services">
+              <MappingFragment StoreEntitySet="services">
+                <ScalarProperty Name="Id" ColumnName="Id" />
+                <ScalarProperty Name="name" ColumnName="name" />
+                <ScalarProperty Name="price" ColumnName="price" />
+                <ScalarProperty Name="category" ColumnName="category" />
+                <ScalarProperty Name="created_at" ColumnName="created_at" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="sysdiagrams">
+            <EntityTypeMapping TypeName="Model.sysdiagrams">
+              <MappingFragment StoreEntitySet="sysdiagrams">
+                <ScalarProperty Name="name" ColumnName="name" />
+                <ScalarProperty Name="principal_id" ColumnName="principal_id" />
+                <ScalarProperty Name="diagram_id" ColumnName="diagram_id" />
+                <ScalarProperty Name="version" ColumnName="version" />
+                <ScalarProperty Name="definition" ColumnName="definition" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="teeth">
+            <EntityTypeMapping TypeName="Model.teeth">
+              <MappingFragment StoreEntitySet="teeth">
+                <ScalarProperty Name="id" ColumnName="id" />
+                <ScalarProperty Name="medical_card_id" ColumnName="medical_card_id" />
+                <ScalarProperty Name="tooth_number" ColumnName="tooth_number" />
+                <ScalarProperty Name="status_" ColumnName="status_" />
+                <ScalarProperty Name="diagnosis" ColumnName="diagnosis" />
+                <ScalarProperty Name="notes" ColumnName="notes" />
+                <ScalarProperty Name="xray_image" ColumnName="xray_image" />
+                <ScalarProperty Name="updated_at" ColumnName="updated_at" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="treatment_plans">
+            <EntityTypeMapping TypeName="Model.treatment_plans">
+              <MappingFragment StoreEntitySet="treatment_plans">
+                <ScalarProperty Name="id" ColumnName="id" />
+                <ScalarProperty Name="visit_id" ColumnName="visit_id" />
+                <ScalarProperty Name="service_id" ColumnName="service_id" />
+                <ScalarProperty Name="service_name" ColumnName="service_name" />
+                <ScalarProperty Name="tooth_number" ColumnName="tooth_number" />
+                <ScalarProperty Name="price" ColumnName="price" />
+                <ScalarProperty Name="notes" ColumnName="notes" />
+                <ScalarProperty Name="is_done" ColumnName="is_done" />
+                <ScalarProperty Name="created_at" ColumnName="created_at" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="treatments">
+            <EntityTypeMapping TypeName="Model.treatments">
+              <MappingFragment StoreEntitySet="treatments">
+                <ScalarProperty Name="id" ColumnName="id" />
+                <ScalarProperty Name="tooth_id" ColumnName="tooth_id" />
+                <ScalarProperty Name="doctor_id" ColumnName="doctor_id" />
+                <ScalarProperty Name="name_" ColumnName="name_" />
+                <ScalarProperty Name="price" ColumnName="price" />
+                <ScalarProperty Name="status_" ColumnName="status_" />
+                <ScalarProperty Name="treatment_date" ColumnName="treatment_date" />
+                <ScalarProperty Name="notes" ColumnName="notes" />
+                <ScalarProperty Name="created_at" ColumnName="created_at" />
+                <ScalarProperty Name="visit_id" ColumnName="visit_id" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="users">
+            <EntityTypeMapping TypeName="Model.users">
+              <MappingFragment StoreEntitySet="users">
+                <ScalarProperty Name="id" ColumnName="id" />
+                <ScalarProperty Name="email" ColumnName="email" />
+                <ScalarProperty Name="password_" ColumnName="password_" />
+                <ScalarProperty Name="role_" ColumnName="role_" />
+                <ScalarProperty Name="name_" ColumnName="name_" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="visits">
+            <EntityTypeMapping TypeName="Model.visits">
+              <MappingFragment StoreEntitySet="visits">
+                <ScalarProperty Name="id" ColumnName="id" />
+                <ScalarProperty Name="patient_id" ColumnName="patient_id" />
+                <ScalarProperty Name="doctor_id" ColumnName="doctor_id" />
+                <ScalarProperty Name="visit_datetime" ColumnName="visit_datetime" />
+                <ScalarProperty Name="notes" ColumnName="notes" />
+                <ScalarProperty Name="created_at" ColumnName="created_at" />
+                <ScalarProperty Name="status_" ColumnName="status_" />
+                <ScalarProperty Name="created_by_role" ColumnName="created_by_role" />
+                <ScalarProperty Name="is_confirmed" ColumnName="is_confirmed" />
+                <ScalarProperty Name="protocol" ColumnName="protocol" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+        </EntityContainerMapping>
+      </Mapping>
+    </edmx:Mappings>
+  </edmx:Runtime>
+  <!-- EF Designer content (DO NOT EDIT MANUALLY BELOW HERE) -->
+  <Designer xmlns="http://schemas.microsoft.com/ado/2009/11/edmx">
+    <Connection>
+      <DesignerInfoPropertySet>
+        <DesignerProperty Name="MetadataArtifactProcessing" Value="EmbedInOutputAssembly" />
+      </DesignerInfoPropertySet>
+    </Connection>
+    <Options>
+      <DesignerInfoPropertySet>
+        <DesignerProperty Name="ValidateOnBuild" Value="true" />
+        <DesignerProperty Name="EnablePluralization" Value="false" />
+        <DesignerProperty Name="IncludeForeignKeysInModel" Value="true" />
+        <DesignerProperty Name="UseLegacyProvider" Value="true" />
+        <DesignerProperty Name="CodeGenerationStrategy" Value="Нет" />
+      </DesignerInfoPropertySet>
+    </Options>
+    <!-- Diagram content (shape and connector positions) -->
+    <Diagrams></Diagrams>
+  </Designer>
+</edmx:Edmx>

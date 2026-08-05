@@ -1,0 +1,86 @@
+﻿<Window x:Class="cursachh.AddVisitWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:local="clr-namespace:cursachh"
+        mc:Ignorable="d"
+        Icon="/Pictures/icon.png"
+        xmlns:ui="http://schemas.lepo.co/wpfui/2022/xaml"
+        xmlns:sys="clr-namespace:System;assembly=mscorlib"
+        WindowStartupLocation="CenterOwner"
+        Title="AddVisitWindow" Height="600" Width="800" Background="#FFEDEDED">
+    <ScrollViewer VerticalScrollBarVisibility="Auto">
+        <StackPanel Margin="24">
+            <!-- Заголовок -->
+            <ui:TextBlock Text="Новый приём" FontSize="24" FontWeight="SemiBold" Margin="0,0,0,20"/>
+
+            <!-- Дата и время приёма -->
+            <ui:TextBlock Text="Дата и время приёма" FontWeight="SemiBold" Margin="0,0,0,4"/>
+            <DatePicker x:Name="dpVisitDate" Margin="0,0,0,8" SelectedDate="{x:Static sys:DateTime.Today}"/>
+            <ui:TextBox x:Name="txtVisitTime" 
+            PlaceholderText="Время приёма (HH:mm)"
+            Margin="0,0,0,16"
+            MaxLength="5"/>
+
+            <!-- Заметки к приёму -->
+            <ui:TextBlock Text="Заметки к приёму" FontWeight="SemiBold" Margin="0,0,0,4"/>
+            <ui:TextBox x:Name="txtVisitNotes" TextWrapping="Wrap" AcceptsReturn="True" Height="80" Margin="0,0,0,16"/>
+
+            <!-- Процедуры (список + добавление) -->
+            <ui:TextBlock Text="Процедуры на этом приёме" FontWeight="SemiBold" Margin="0,0,0,8"/>
+            <ui:Button Content="Добавить процедуру" Width="180" HorizontalAlignment="Left" Click="AddTreatment_Click" Margin="0,0,0,12"/>
+
+            <DataGrid x:Name="dgTreatments" AutoGenerateColumns="False" IsReadOnly="False" Height="200">
+                <DataGrid.Columns>
+
+                    <!-- Зуб -->
+                    <DataGridTemplateColumn Header="Зуб" Width="80">
+                        <DataGridTemplateColumn.CellTemplate>
+                            <DataTemplate>
+                                <ComboBox ItemsSource="{Binding TeethNumbers}" 
+                              SelectedItem="{Binding ToothNumber, UpdateSourceTrigger=PropertyChanged}"/>
+                            </DataTemplate>
+                        </DataGridTemplateColumn.CellTemplate>
+                    </DataGridTemplateColumn>
+
+                    <!-- Услуга из прейскуранта -->
+                    <DataGridTemplateColumn Header="Процедура" Width="*">
+                        <DataGridTemplateColumn.CellTemplate>
+                            <DataTemplate>
+                                <ComboBox ItemsSource="{Binding ServicesList}"
+                              SelectedItem="{Binding SelectedService, UpdateSourceTrigger=PropertyChanged}"
+                              DisplayMemberPath="name"/>
+                            </DataTemplate>
+                        </DataGridTemplateColumn.CellTemplate>
+                    </DataGridTemplateColumn>
+
+                    <!-- Цена — только для чтения, подставляется автоматически -->
+                    <DataGridTextColumn Header="Цена" 
+                            Binding="{Binding Price, StringFormat='{}{0:N0} руб.'}" 
+                            Width="100" 
+                            IsReadOnly="True"/>
+
+                    <!-- Заметки -->
+                    <DataGridTextColumn Header="Заметки" Binding="{Binding Notes}" Width="200"/>
+
+                    <!-- Удалить -->
+                    <DataGridTemplateColumn Header="" Width="80">
+                        <DataGridTemplateColumn.CellTemplate>
+                            <DataTemplate>
+                                <ui:Button Content="Удалить" Appearance="Danger" Click="RemoveTreatment_Click"/>
+                            </DataTemplate>
+                        </DataGridTemplateColumn.CellTemplate>
+                    </DataGridTemplateColumn>
+
+                </DataGrid.Columns>
+            </DataGrid>
+
+            <!-- Кнопки -->
+            <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" Margin="0,24,0,0">
+                <ui:Button Content="Отмена" Width="130" Margin="0,0,12,0" Appearance="Secondary" Click="Cancel_Click"/>
+                <ui:Button Content="Сохранить приём" Width="180" Appearance="Primary" Click="SaveVisit_Click"/>
+            </StackPanel>
+        </StackPanel>
+    </ScrollViewer>
+</Window>

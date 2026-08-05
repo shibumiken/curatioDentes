@@ -1,0 +1,45 @@
+﻿<Window x:Class="cursachh.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:local="clr-namespace:cursachh"
+        mc:Ignorable="d"
+        xmlns:ui="http://schemas.lepo.co/wpfui/2022/xaml"
+        WindowStartupLocation="CenterScreen"
+        Title="Авторизация" Height="450" Width="800" Background="White"
+        Icon="/Pictures/icon.png">
+    <Grid>
+        <ui:TextBlock HorizontalAlignment="Center" Margin="0,50,0,0" TextWrapping="Wrap" Text="Авторизация" FontSize="20" VerticalAlignment="Top" FontWeight="Bold">
+            <ui:TextBlock.Foreground>
+                <SolidColorBrush Color="{DynamicResource {x:Static SystemColors.HotTrackColorKey}}"/>
+            </ui:TextBlock.Foreground>
+        </ui:TextBlock>
+        <StackPanel Margin="75,100,75,0" Width="300">
+            <ui:TextBlock FontSize="16" Width="280" TextWrapping="Wrap" Text="Электронная почта" Margin="0,0,0,10"/>
+            <ui:TextBox x:Name="login_TB" TextWrapping="Wrap" FontSize="16" Width="280">
+                <ui:TextBox.CaretBrush>
+                    <SolidColorBrush Color="#B20066CC"/>
+                </ui:TextBox.CaretBrush>
+            </ui:TextBox>
+            <ui:TextBlock Width="280" FontSize="16" TextWrapping="Wrap" Text="Пароль" Margin="0,16,0,10"/>
+            <ui:PasswordBox x:Name="password_TB" FontSize="16" TextWrapping="Wrap" Width="280" />
+            <ui:Button Click="Login_Click" x:Name="sign_in_BT" Margin="0,24,0,0" Content="Войти" Width="280" Height="38" Foreground="#E4FFFFFF" MouseOverBackground="#CC3298E6" PressedBackground="#E51E5B98" PressedBorderBrush="#E51E5B98" PressedForeground="#9ECECECE" HorizontalAlignment="Center">
+                <ui:Button.MouseOverBorderBrush>
+                    <LinearGradientBrush EndPoint="0,3" MappingMode="Absolute">
+                        <LinearGradientBrush.RelativeTransform>
+                            <ScaleTransform CenterY="0.5" ScaleY="-1"/>
+                        </LinearGradientBrush.RelativeTransform>
+                        <GradientStop Color="#29000000" Offset="0.33"/>
+                        <GradientStop Color="#CC3298E6" Offset="1"/>
+                    </LinearGradientBrush>
+                </ui:Button.MouseOverBorderBrush>
+                <ui:Button.Background>
+                    <SolidColorBrush Color="#FF3399FF"/>
+                </ui:Button.Background>
+            </ui:Button>
+            <ui:Button x:Name="sign_up_BT" Margin="0,20,0,0" Content="Зарегистрировать" Width="280" Height="38" Click="sign_up_BT_Click" HorizontalAlignment="Center"/>
+        </StackPanel>
+
+    </Grid>
+</Window>

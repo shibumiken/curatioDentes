@@ -1,0 +1,101 @@
+﻿<Page x:Class="cursachh.Pages.UserHomePage"
+      xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+      xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+      xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
+      xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
+      xmlns:local="clr-namespace:cursachh"
+       xmlns:ui="http://schemas.lepo.co/wpfui/2022/xaml"
+      mc:Ignorable="d" 
+      d:DesignHeight="450" d:DesignWidth="800"
+      Title="Карта">
+
+    <Grid Background="#FFEDEDED">
+        <ScrollViewer Margin="0,44,0,0" VerticalScrollBarVisibility="Auto">
+            <StackPanel Margin="20">
+                <ui:TextBlock Text="Общие сведения" FontSize="16" FontWeight="Bold" Margin="0,0,0,12"/>
+                <ui:Card Margin="0,0,0,20">
+                    <StackPanel Margin="10">
+                        <ui:TextBlock Text="ФИО:" FontWeight="SemiBold"/>
+                        <ui:TextBlock x:Name="txtPatientName"/>
+
+                        <ui:TextBlock Text="Дата рождения:" FontWeight="SemiBold" Margin="0,8,0,0"/>
+                        <ui:TextBlock x:Name="txtBirthDate"/>
+
+                        <ui:TextBlock Text="Email:" FontWeight="SemiBold" Margin="0,8,0,0"/>
+                        <ui:TextBlock x:Name="txtEmail"/>
+
+                        <ui:TextBlock Text="Лечащий врач:" FontWeight="SemiBold" Margin="0,8,0,0"/>
+                        <ui:TextBlock x:Name="txtDoctorName"/>
+                    </StackPanel>
+                </ui:Card>
+
+                <ui:TextBlock Text="Зубная формула" FontSize="16" FontWeight="Bold" Margin="0,0,0,12"/>
+                <ui:Card>
+                    <StackPanel Orientation="Vertical">
+                        <TextBlock Text="Верхняя челюсть" FontWeight="Bold" Margin="0,0,0,4"/>
+                        <UniformGrid Columns="16" Rows="1" HorizontalAlignment="Center" Margin="0,4,0,12">
+                            <ui:Button x:Name="btn18" Content="18" Tag="18"/>
+                            <ui:Button x:Name="btn17" Content="17" Tag="17"/>
+                            <ui:Button x:Name="btn16" Content="16" Tag="16"/>
+                            <ui:Button x:Name="btn15" Content="15" Tag="15"/>
+                            <ui:Button x:Name="btn14" Content="14" Tag="14"/>
+                            <ui:Button x:Name="btn13" Content="13" Tag="13"/>
+                            <ui:Button x:Name="btn12" Content="12" Tag="12"/>
+                            <ui:Button x:Name="btn11" Content="11" Tag="11" Margin="0,0,6,0"/>
+                            <ui:Button x:Name="btn21" Content="21" Tag="21" Margin="6,0,3,0"/>
+                            <ui:Button x:Name="btn22" Content="22" Tag="22"/>
+                            <ui:Button x:Name="btn23" Content="23" Tag="23"/>
+                            <ui:Button x:Name="btn24" Content="24" Tag="24"/>
+                            <ui:Button x:Name="btn25" Content="25" Tag="25"/>
+                            <ui:Button x:Name="btn26" Content="26" Tag="26"/>
+                            <ui:Button x:Name="btn27" Content="27" Tag="27"/>
+                            <ui:Button x:Name="btn28" Content="28" Tag="28"/>
+                        </UniformGrid>
+
+                        <TextBlock Text="Нижняя челюсть" FontWeight="Bold" Margin="0,0,0,4"/>
+                        <UniformGrid Columns="16" Rows="1" HorizontalAlignment="Center" Margin="0,4,0,12">
+                            <ui:Button x:Name="btn48" Content="48" Tag="48"/>
+                            <ui:Button x:Name="btn47" Content="47" Tag="47"/>
+                            <ui:Button x:Name="btn46" Content="46" Tag="46"/>
+                            <ui:Button x:Name="btn45" Content="45" Tag="45"/>
+                            <ui:Button x:Name="btn44" Content="44" Tag="44"/>
+                            <ui:Button x:Name="btn43" Content="43" Tag="43"/>
+                            <ui:Button x:Name="btn42" Content="42" Tag="42"/>
+                            <ui:Button x:Name="btn41" Content="41" Tag="41" Margin="0,0,6,0"/>
+                            <ui:Button x:Name="btn31" Content="31" Tag="31" Margin="6,0,3,0"/>
+                            <ui:Button x:Name="btn32" Content="32" Tag="32"/>
+                            <ui:Button x:Name="btn33" Content="33" Tag="33"/>
+                            <ui:Button x:Name="btn34" Content="34" Tag="34"/>
+                            <ui:Button x:Name="btn35" Content="35" Tag="35"/>
+                            <ui:Button x:Name="btn36" Content="36" Tag="36"/>
+                            <ui:Button x:Name="btn37" Content="37" Tag="37"/>
+                            <ui:Button x:Name="btn38" Content="38" Tag="38"/>
+                        </UniformGrid>
+                    </StackPanel>
+                </ui:Card>
+
+                <ui:TextBlock Text="История посещений" FontSize="16" FontWeight="Bold" Margin="0,20,0,0"/>
+                <ui:Card Margin="0,12,0,0">
+                    <DataGrid x:Name="Visits"
+                              AutoGenerateColumns="False"
+                              IsReadOnly="True"
+                              Margin="10"
+                              SelectionChanged="Visits_SelectionChanged">
+                        <DataGrid.Columns>
+                            <DataGridTextColumn Header="Дата" 
+                            Binding="{Binding VisitDate, StringFormat=dd.MM.yyyy HH:mm, TargetNullValue=—}" 
+                            Width="140"/>
+                            <DataGridTextColumn Header="Врач" 
+                            Binding="{Binding DoctorName}" 
+                            Width="180"/>
+                            <DataGridTextColumn Header="Процедуры" 
+                            Binding="{Binding ProceduresStr}" 
+                            Width="*"/>
+                        </DataGrid.Columns>
+                    </DataGrid>
+                </ui:Card>
+
+            </StackPanel>
+        </ScrollViewer>
+    </Grid>
+</Page>

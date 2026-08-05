@@ -1,0 +1,110 @@
+﻿<Page x:Class="cursachh.Pages.RegistrarSchedulePage"
+      xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+      xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+      xmlns:ui="http://schemas.lepo.co/wpfui/2022/xaml"
+      Title="Расписание врачей"
+      Background="#FFEDEDED">
+
+    <Grid Margin="20">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+        </Grid.RowDefinitions>
+
+        <!-- Заголовок -->
+        <ui:TextBlock Text="Расписание врачей" 
+                      FontSize="24" 
+                      FontWeight="SemiBold" 
+                      Margin="0,0,0,16"/>
+
+        <!-- Панель управления -->
+        <Grid Grid.Row="1" Margin="0,0,0,16">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="Auto"/>
+                <ColumnDefinition Width="*"/>
+                <ColumnDefinition Width="Auto"/>
+            </Grid.ColumnDefinitions>
+
+            <StackPanel Orientation="Horizontal" Grid.Column="0">
+                <ui:TextBlock Text="Врач:" 
+                              VerticalAlignment="Center" 
+                              Margin="0,0,12,0" 
+                              FontSize="14"/>
+                <ComboBox x:Name="cbDoctors" 
+                          Width="250" 
+                          DisplayMemberPath="name_"
+                          SelectionChanged="CbDoctors_SelectionChanged"/>
+            </StackPanel>
+
+            <StackPanel Orientation="Horizontal" 
+                        Grid.Column="2" 
+                        HorizontalAlignment="Right">
+                <ui:Button x:Name="btnPrev" 
+                           Content="◀" 
+                           Width="40" 
+                           Margin="0,0,8,0" 
+                           Click="BtnPrev_Click"/>
+                <ui:Button x:Name="btnToday" 
+                           Content="Сегодня" 
+                           Width="80" 
+                           Margin="0,0,8,0" 
+                           Click="BtnToday_Click"/>
+                <ui:Button x:Name="btnNext" 
+                           Content="▶" 
+                           Width="40" 
+                           Margin="0,0,16,0" 
+                           Click="BtnNext_Click"/>
+
+                <ui:TextBlock x:Name="txtCurrentPeriod" 
+                              FontSize="16" 
+                              FontWeight="SemiBold" 
+                              VerticalAlignment="Center" 
+                              Margin="0,0,16,0"/>
+
+                <ui:Button x:Name="btnDayView" 
+                           Content="День" 
+                           Width="70" 
+                           Margin="0,0,4,0" 
+                           Click="BtnDayView_Click"
+                           Appearance="Primary"/>
+                <ui:Button x:Name="btnWeekView" 
+                           Content="Неделя" 
+                           Width="70" 
+                           Margin="0,0,16,0" 
+                           Click="BtnWeekView_Click"/>
+
+                <ui:Button Content="➕ Запись" 
+                           Width="120" 
+                           Click="BtnAddVisit_Click"
+                           Appearance="Primary"/>
+            </StackPanel>
+        </Grid>
+
+        <StackPanel Grid.Row="2" Orientation="Horizontal" Margin="20,0,20,8">
+            <Border Width="14" Height="14" Background="#4CAF50" CornerRadius="3" Margin="0,0,4,0"/>
+            <ui:TextBlock Text="Пришёл" Margin="0,0,16,0" FontSize="12"/>
+            <Border Width="14" Height="14" Background="#2196F3" CornerRadius="3" Margin="0,0,4,0"/>
+            <ui:TextBlock Text="Идёт приём" Margin="0,0,16,0" FontSize="12"/>
+            <Border Width="14" Height="14" Background="#9E9E9E" CornerRadius="3" Margin="0,0,4,0"/>
+            <ui:TextBlock Text="Запланирован" Margin="0,0,16,0" FontSize="12"/>
+            <Border Width="14" Height="14" Background="#FF9800" CornerRadius="3" Margin="0,0,4,0"/>
+            <ui:TextBlock Text="Не пришёл" Margin="0,0,16,0" FontSize="12"/>
+            <Border Width="14" Height="14" Background="#9C27B0" CornerRadius="3" Margin="0,0,4,0"/>
+            <ui:TextBlock Text="Завершён" FontSize="12"/>
+        </StackPanel>
+
+        <!-- Календарь -->
+        <Border Grid.Row="3" 
+                BorderBrush="#DDDDDD" 
+                BorderThickness="1" 
+                CornerRadius="8" 
+                Background="White">
+            <ScrollViewer VerticalScrollBarVisibility="Auto" 
+                          Margin="12">
+                <Grid x:Name="scheduleGrid"/>
+            </ScrollViewer>
+        </Border>
+    </Grid>
+</Page>

@@ -1,0 +1,58 @@
+﻿<Window x:Class="cursachh.AddUserWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:local="clr-namespace:cursachh"
+        mc:Ignorable="d"
+        Icon="/Pictures/icon.png"
+        xmlns:ui="http://schemas.lepo.co/wpfui/2022/xaml"
+        Title="Добавление нового пользователя" 
+        Height="760" Width="480"
+        WindowStartupLocation="CenterOwner">
+    <StackPanel Margin="24">
+        <ui:TextBlock Text="Добавление нового пользователя" 
+                      FontSize="22" FontWeight="SemiBold" Margin="0,0,0,20"/>
+
+        <ui:TextBlock Text="Email" FontWeight="SemiBold" Margin="0,0,0,4"/>
+        <ui:TextBox x:Name="txtEmail" Margin="0,0,0,16"/>
+
+        <ui:TextBlock Text="ФИО" FontWeight="SemiBold" Margin="0,0,0,4"/>
+        <ui:TextBox x:Name="txtName" Margin="0,0,0,16"/>
+
+        <ui:TextBlock Text="Пароль" FontWeight="SemiBold" Margin="0,0,0,4"/>
+        <ui:PasswordBox x:Name="txtPassword" Margin="0,0,0,16"/>
+
+        <ui:TextBlock Text="Роль" FontWeight="SemiBold" Margin="0,0,0,4"/>
+        <ComboBox x:Name="cmbRole" Margin="0,0,0,24" SelectedIndex="-1">
+            <ComboBoxItem Content="Администратор" Tag="admin"/>
+            <ComboBoxItem Content="Главный врач" Tag="headdoc"/>
+            <ComboBoxItem Content="Врач-стоматолог" Tag="doctor"/>
+            <ComboBoxItem Content="Регистратор" Tag="registrar"/>
+            <ComboBoxItem Content="Бухгалтер" Tag="accountant"/>
+            <ComboBoxItem Content="Пациент" Tag="user"/>
+        </ComboBox>
+        
+        <ui:TextBlock Text="Дата рождения" FontWeight="SemiBold" Margin="0,0,0,4"/>
+        <DatePicker x:Name="dpBirthDate" IsEnabled="False" Margin="0,0,0,16"/>
+
+        <ui:TextBlock Text="Специальность" FontWeight="SemiBold" Margin="0,0,0,4"/>
+        <ui:TextBox x:Name="txtSpeciality" IsEnabled="False" Margin="0,0,0,24"/>
+
+        <ui:TextBlock Text="Лечащий врач" FontWeight="SemiBold" Margin="0,0,0,4"/>
+        <ComboBox x:Name="cmbDoctor" IsEnabled="False" Opacity="0.5" Margin="0,0,0,24" DisplayMemberPath="Display" SelectedValuePath="Id"/>
+
+        <StackPanel Orientation="Horizontal" HorizontalAlignment="Right">
+            <ui:Button Content="Отмена" 
+                       Width="130" 
+                       Margin="0,0,12,0"
+                       Appearance="Secondary"
+                       Click="Cancel_Click"/>
+
+            <ui:Button Content="Добавить" 
+                       Width="160" 
+                       Appearance="Info"
+                       Click="Add_Click"/>
+        </StackPanel>
+    </StackPanel>
+</Window>

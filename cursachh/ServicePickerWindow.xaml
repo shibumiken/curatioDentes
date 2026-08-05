@@ -1,0 +1,35 @@
+﻿<Window x:Class="cursachh.ServicePickerWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:ui="http://schemas.lepo.co/wpfui/2022/xaml"
+        mc:Ignorable="d"
+        Icon="/Pictures/icon.png"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        Title="Выбор услуги" Height="400" Width="500"
+        WindowStartupLocation="CenterOwner">
+    <Grid Margin="16">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+
+        <ui:TextBox Grid.Row="0" x:Name="txtSearch" PlaceholderText="Поиск по названию..."
+                    Margin="0,0,0,8" TextChanged="TxtSearch_TextChanged"/>
+
+        <DataGrid Grid.Row="1" x:Name="dgServices" AutoGenerateColumns="False"
+                  IsReadOnly="True" SelectionMode="Single">
+            <DataGrid.Columns>
+                    <DataGridTextColumn Header="Услуга" Binding="{Binding name}" Width="*"/>
+                    <DataGridTextColumn Header="Категория" Binding="{Binding category}" Width="120"/>
+                    <DataGridTextColumn Header="Цена" Binding="{Binding price, StringFormat='{}{0:N0} руб.'}" Width="100"/>
+                </DataGrid.Columns>
+            </DataGrid>
+
+        <StackPanel Grid.Row="2" Orientation="Horizontal" HorizontalAlignment="Right" Margin="0,12,0,0">
+            <ui:Button Content="Отмена" Appearance="Secondary" Width="100" Margin="0,0,8,0" Click="Cancel_Click"/>
+            <ui:Button Content="Выбрать" Width="100" Click="Select_Click"/>
+        </StackPanel>
+    </Grid>
+</Window>
